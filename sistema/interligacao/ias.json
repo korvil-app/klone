@@ -1,82 +1,85 @@
-[
- {
-  "nome": "K-A.I",
-  "url": "https://korvil-app.github.io/kai/",
-  "repo": "korvil-app/kai"
- },
- {
-  "nome": "K-B.D",
-  "url": "https://korvil-app.github.io/kbd/",
-  "repo": "korvil-app/kbd"
- },
- {
-  "nome": "K-O.R",
-  "url": "https://korvil-app.github.io/kor/",
-  "repo": "korvil-app/kor"
- },
- {
-  "nome": "SISTEMA K",
-  "url": "https://korvil-app.github.io/sistemak/",
-  "repo": "korvil-app/sistemak"
- },
- {
-  "nome": "K-TP",
-  "url": "https://korvil-app.github.io/ktp/",
-  "repo": "korvil-app/ktp"
- },
- {
-  "nome": "K-AFORTUNADO",
-  "url": "https://korvil-app.github.io/kafortunado/",
-  "repo": "korvil-app/kafortunado"
- },
- {
-  "nome": "K-ALMA",
-  "url": "https://korvil-app.github.io/kalma/",
-  "repo": "korvil-app/kalma"
- },
- {
-  "nome": "S.O.K.",
-  "url": "https://korvil-app.github.io/sok/",
-  "repo": "korvil-app/sok"
- },
- {
-  "nome": "Alfa",
-  "url": "https://korvil-app.github.io/alfa/",
-  "repo": "korvil-app/alfa"
- },
- {
-  "nome": "Ômega",
-  "url": "https://korvil-app.github.io/omega/",
-  "repo": "korvil-app/omega"
- },
- {
-  "nome": "Forja",
-  "url": "https://korvil-app.github.io/forja/",
-  "repo": "korvil-app/forja"
- },
- {
-  "nome": "K.L",
-  "url": "https://korvil-app.github.io/kloja/",
-  "repo": "korvil-app/kloja"
- },
- {
-  "nome": "K-OMFOME",
-  "url": "https://korvil-app.github.io/komfome/",
-  "repo": "korvil-app/komfome"
- },
- {
-  "nome": "K-ONVERSA",
-  "url": "https://korvil-app.github.io/konversa/",
-  "repo": "korvil-app/konversa"
- },
- {
-  "nome": "K-EDITOR",
-  "url": "https://korvil-app.github.io/keditor/",
-  "repo": "korvil-app/keditor"
- },
- {
-  "nome": "K-LONE",
-  "url": "https://korvil-app.github.io/klone/",
-  "repo": "korvil-app/klone"
- }
-]
+{
+  "ias": [
+    {
+      "nome": "K-A.I",
+      "repo": "kai",
+      "url": "https://korvil-app.github.io/kai/"
+    },
+    {
+      "nome": "K-B.D",
+      "repo": "kbd",
+      "url": "https://korvil-app.github.io/kbd/"
+    },
+    {
+      "nome": "K-O.R",
+      "repo": "kor",
+      "url": "https://korvil-app.github.io/kor/"
+    },
+    {
+      "nome": "SISTEMA K",
+      "repo": "sistemak",
+      "url": "https://korvil-app.github.io/sistemak/"
+    },
+    {
+      "nome": "K-TP",
+      "repo": "ktp",
+      "url": "https://korvil-app.github.io/ktp/"
+    },
+    {
+      "nome": "K-AFORTUNADO",
+      "repo": "kafortunado",
+      "url": "https://korvil-app.github.io/kafortunado/"
+    },
+    {
+      "nome": "K-ALMA",
+      "repo": "kalma",
+      "url": "https://korvil-app.github.io/kalma/"
+    },
+    {
+      "nome": "S.O.K.",
+      "repo": "sok",
+      "url": "https://korvil-app.github.io/sok/"
+    },
+    {
+      "nome": "Alfa",
+      "repo": "alfa",
+      "url": "https://korvil-app.github.io/alfa/"
+    },
+    {
+      "nome": "Ômega",
+      "repo": "omega",
+      "url": "https://korvil-app.github.io/omega/"
+    },
+    {
+      "nome": "Forja",
+      "repo": "forja",
+      "url": "https://korvil-app.github.io/forja/"
+    },
+    {
+      "nome": "K.L",
+      "repo": "kloja",
+      "url": "https://korvil-app.github.io/kloja/"
+    },
+    {
+      "nome": "K-OMFOME",
+      "repo": "komfome",
+      "url": "https://korvil-app.github.io/komfome/"
+    },
+    {
+      "nome": "K-ONVERSA",
+      "repo": "konversa",
+      "url": "https://korvil-app.github.io/konversa/"
+    },
+    {
+      "nome": "K-EDITOR",
+      "repo": "keditor",
+      "url": "https://korvil-app.github.io/keditor/"
+    },
+    {
+      "nome": "K-LONE",
+      "repo": "klone",
+      "url": "https://korvil-app.github.io/klone/"
+    }
+  ],
+  "regra": "todas usam tudo umas das outras, exceto KORVIL APP clientes isolado"
+}

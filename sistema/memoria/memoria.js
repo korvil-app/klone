@@ -1,0 +1,2 @@
+// Memória K-LONE: histórico + preferências, auto-salvo
+const MemoriaKLone={ler(){try{return JSON.parse(localStorage.getItem('k-lone-memoria')||'{"historico":[],"preferencias":{}}')}catch(e){return{historico:[],preferencias:{}}}},registrar(acao,detalhe){const m=this.ler();m.historico.unshift({quando:new Date().toLocaleString('pt-BR'),acao,detalhe:detalhe||''});localStorage.setItem('k-lone-memoria',JSON.stringify(m));return m;},aprender(chave,valor){const m=this.ler();m.preferencias[chave]=valor;localStorage.setItem('k-lone-memoria',JSON.stringify(m));}};

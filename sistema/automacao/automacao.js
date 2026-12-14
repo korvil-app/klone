@@ -1,0 +1,2 @@
+// Automação: descobrir páginas por sitemap + links internos
+async function descobrirKLone(url){const origem=new URL(url).origin;const achadas=new Set([url]);for(const alvo of[url,origem+'/sitemap.xml']){try{const t=await(await fetch('https://r.jina.ai/'+alvo)).text();(t.match(/https?:\/\/[^\s<>"')]+/g)||[]).forEach(u=>{try{const x=new URL(u);if(x.origin===origem)achadas.add(x.origin+x.pathname);}catch(e){}});}catch(e){}}return[...achadas].slice(0,60);}

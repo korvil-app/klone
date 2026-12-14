@@ -1,0 +1,2 @@
+// Visão do K-O.R: brilho e cores dominantes
+function analisarFotoKLone(canvas){const d=canvas.getContext('2d').getImageData(0,0,canvas.width,canvas.height).data;let soma=0,n=0;const cont={};for(let i=0;i<d.length;i+=40){soma+=(d[i]+d[i+1]+d[i+2])/3;n++;const k=[d[i],d[i+1],d[i+2]].map(v=>Math.round(v/32)*32).join(',');cont[k]=(cont[k]||0)+1;}return{brilho:Math.round(soma/n),cores:Object.keys(cont).sort((a,b)=>cont[b]-cont[a]).slice(0,3)};}

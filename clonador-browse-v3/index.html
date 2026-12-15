@@ -1,0 +1,151 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-LONE — Clonador v3</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#05010d;color:#eef;min-height:100vh}
+main{max-width:980px;margin:auto;padding:34px 18px 120px}h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.04em;margin:10px 0}
+.neon{color:#38e8ff;text-shadow:0 0 18px #7b2cff}.card{background:rgba(20,8,45,.85);border:1px solid #4b2a8f;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 0 32px rgba(123,44,255,.25)}
+button{background:linear-gradient(90deg,#7b2cff,#00c2ff);color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:700;cursor:pointer;margin:4px}
+button.sec{background:#160a33;border:1px solid #38e8ff}input[type=text]{width:100%;background:#0b0520;color:#eef;border:1px solid #4b2a8f;border-radius:14px;padding:13px;font-size:16px}
+#iconeKlone{position:fixed;right:18px;bottom:18px;width:72px;height:72px;border-radius:50%;border:2px solid #38e8ff;background:#0b0520;box-shadow:0 0 28px rgba(56,232,255,.55);cursor:pointer;z-index:50;padding:8px}
+#miniChat{position:fixed;right:18px;bottom:102px;width:min(430px,calc(100vw - 24px));height:min(640px,calc(100vh - 130px));background:#0b0520;border:1px solid #4b2a8f;border-radius:24px;box-shadow:0 24px 70px rgba(0,0,0,.6);display:none;flex-direction:column;z-index:49;overflow:hidden}
+#miniChat.aberto{display:flex}#miniChat.arrastando{outline:3px dashed #38e8ff}
+#chatTopo{padding:14px 16px;background:linear-gradient(90deg,#2a0a5e,#063a5e);display:flex;justify-content:space-between;align-items:center}
+#mensagens{flex:1;overflow:auto;padding:14px}.msg{background:#160a33;border:1px solid #33206e;border-radius:16px;padding:11px 13px;margin:8px 0;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg.dono{background:#063a5e;margin-left:42px}.arquivo{background:#05010d;border:1px solid #38e8ff;border-radius:14px;padding:10px;margin:8px 0}
+.arquivo b{word-break:break-all}.rapidos{padding:8px 10px;border-top:1px solid #33206e}.rapidos button{font-size:13px;padding:8px 11px}
+#chatBaixo{padding:10px;border-top:1px solid #33206e;display:flex;gap:6px}#chatBaixo input{flex:1}
+small{color:#9fd8ff}
+</style></head><body><main>
+<p>⚡ KORVIL · 16ª IA</p><h1>K-LONE <span class="neon">clonador</span></h1>
+<p>Extrai informações, conteúdos, ideias, lógicas e funcionamento de páginas públicas e de arquivos anexados, e recria personalizado, sem plágio. Toque no ícone do robô no canto inferior direito: o mini chat clona com um clique e mostra os arquivos gerados dentro da conversa, com baixar e copiar.</p>
+<div class="card"><h2>Como funciona</h2>
+<p>• <strong>Clonar página toda</strong> — esta página ou a do link colado.<br>
+• <strong>Clonar parte selecionada</strong> — você clica no elemento e ele fica destacado.<br>
+• <strong>Clonar site inteiro</strong> — segue os links internos do mesmo domínio até o limite e baixa ZIP completo, pronto para pôr em qualquer repositório.<br>
+• <strong>Anexar qualquer arquivo</strong> — imagem, código, áudio, vídeo, texto, CSV, JSON, HTML, ZIP, fluxo ou desconhecido: botão de anexo, arrastar e soltar ou colar. Ele classifica, extrai e recria sozinho, sem você precisar pedir. Código anexado nunca é executado, só analisado.<br>
+• <strong>Regra de baixar:</strong> até 5 arquivos e até 10 MB baixa separado; acima disso, ZIP com tudo. Site inteiro sempre ZIP.<br>
+• <strong>Ajustar para GitHub (automático ao clonar):</strong> caminhos relativos, index.html de entrada, rotas no cliente, API virando JSON local, formulário local com aviso, servidor guardado em original/ com tela recriada e <code>relatorio-ajustes.md</code> dizendo o que foi mantido, o que foi ajustado e o que não roda estático de verdade.</p>
+<p><small>Limite honesto: só conteúdo público acessível. “Oculto” é o que está no DOM/metadados da página pública. Não entra em login, paywall nem código fechado do servidor, e não copia logo nem texto literal longo do original.</small></p>
+<p><button class="sec" id="btnBaixarPagina">Baixar arquivo completo</button><button class="sec" id="btnCopiarPagina">Copiar código completo</button></p></div>
+<div class="card" id="exemplo"><h2>Área de exemplo para selecionar</h2><p>Clique em “Clonar parte selecionada” no mini chat e depois clique neste card, num título ou em qualquer elemento da página.</p>
+<ul><li>Item um</li><li>Item dois</li><li>Item três</li></ul></div>
+</main>
+
+<button id="iconeKlone" title="Abrir o K-LONE" aria-label="Abrir o K-LONE">
+<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
+<line x1="50" y1="8" x2="50" y2="24" stroke="#c0c0c0" stroke-width="4"/><circle cx="50" cy="8" r="6" fill="#38e8ff"/>
+<path d="M22 30 a28 24 0 0 1 28-22 v64 a28 24 0 0 1-28-22z" fill="#111" stroke="#c0c0c0"/>
+<path d="M78 30 a28 24 0 0 0-28-22 v64 a28 24 0 0 0 28-22z" fill="#f4f4f4" stroke="#c0c0c0"/>
+<circle cx="38" cy="48" r="5" fill="#38e8ff"/><circle cx="62" cy="48" r="5" fill="#111"/>
+<rect x="38" y="64" width="24" height="5" rx="2.5" fill="#7b2cff"/>
+</svg></button>
+
+<section id="miniChat" aria-label="Mini chat do K-LONE">
+<div id="chatTopo"><strong>🤖 K-LONE</strong><span><small>clonar · extrair · recriar</small> <button class="sec" id="fecharChat">✕</button></span></div>
+<div id="mensagens"></div>
+<div class="rapidos">
+<button data-acao="pagina">Clonar página toda</button>
+<button data-acao="parte">Clonar parte selecionada</button>
+<button data-acao="site">Clonar site inteiro</button>
+<button data-acao="anexar">📎 Anexar arquivo</button>
+<button data-acao="baixar">Baixar</button>
+<button data-acao="copiar">Copiar código</button>
+</div>
+<div id="chatBaixo">
+<input type="text" id="campoLink" placeholder="Cole um link ou escreva...">
+<input type="file" id="campoAnexo" multiple hidden>
+<button id="btnEnviar">Enviar</button>
+</div></section>
+
+<script src="core.js"></script>
+<script>
+var chat=document.getElementById('miniChat'),msgs=document.getElementById('mensagens'),ultimosArquivos=[],ultimoForcarZip=false;
+function msg(texto,dono){var d=document.createElement('div');d.className='msg'+(dono?' dono':'');d.textContent=texto;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function mostrarArquivos(arquivos,forcarZip){
+  var adaptado=KLONE_CORE.adaptarParaGithub(arquivos);
+  arquivos=adaptado.arquivos;
+  msg('Ajustar para GitHub: automático. '+adaptado.ajustes.length+' ajuste(s), '+adaptado.mantidos.length+' mantido(s) igual. Detalhes em relatorio-ajustes.md — o ZIP já sai pronto para pôr em qualquer repo com Pages ligado e abrir funcionando.');
+  ultimosArquivos=arquivos;ultimoForcarZip=!!forcarZip;
+  arquivos.forEach(function(f){
+    var d=document.createElement('div');d.className='arquivo';
+    var tamanho=typeof f.conteudo==='string'?new Blob([f.conteudo]).size:(f.conteudo.byteLength||f.conteudo.size||0);
+    d.innerHTML='<b></b><br><small>'+tamanho+' bytes</small><br>';
+    d.querySelector('b').textContent=f.nome;
+    var b1=document.createElement('button');b1.textContent='Baixar';b1.onclick=function(){KLONE_CORE.baixarUm(f);};
+    var b2=document.createElement('button');b2.className='sec';b2.textContent='Copiar';
+    b2.onclick=function(){var t=typeof f.conteudo==='string'?f.conteudo:'(arquivo binário: use Baixar)';navigator.clipboard&&navigator.clipboard.writeText(t);msg('Copiado: '+f.nome);};
+    d.appendChild(b1);d.appendChild(b2);msgs.appendChild(d);
+  });
+  var decisao=KLONE_CORE.decidirDownload(arquivos,{forcarZip:forcarZip});
+  msg('Pronto: '+arquivos.length+' arquivo(s). Ao baixar tudo: '+decisao.modo+' — '+decisao.motivo+'.');
+  msgs.scrollTop=msgs.scrollHeight;
+  window.dispatchEvent(new CustomEvent('korvil:clone-pronto',{detail:{arquivos:arquivos.map(function(f){return f.nome;})}}));
+}
+function linkDoCampo(){var v=document.getElementById('campoLink').value.trim();return /^https?:\/\//i.test(v)?v:null;}
+function clonarPagina(url){
+  if(!url){var d=KLONE_CORE.analisarHTML('<!doctype html>\n'+document.documentElement.outerHTML,location.href);
+    msg('Clonei esta página: '+d.titulos.length+' títulos, '+d.linksInternos.length+' links internos, '+d.imagens.length+' imagens.');
+    mostrarArquivos(KLONE_CORE.gerarArquivos(d));return;}
+  msg('Buscando a página pública: '+url);
+  KLONE_CORE.buscarPagina(url).then(function(html){
+    var d=KLONE_CORE.analisarHTML(html,url);
+    msg('Extraí “'+(d.titulo||url)+'”: '+d.titulos.length+' títulos, '+d.textos.length+' textos, '+d.linksInternos.length+' links internos, '+d.imagens.length+' imagens, '+d.tabelas.length+' tabelas, '+d.ocultos.length+' ocultos no DOM.');
+    mostrarArquivos(KLONE_CORE.gerarArquivos(d));
+  }).catch(function(e){msg('Não consegui ler essa página ('+e.message+'). Pode ser bloqueio de CORS, login ou paywall. Não inventei conteúdo.');});
+}
+function clonarSite(url){
+  if(!url){msg('Cole o link do site no campo abaixo e toque de novo em Clonar site inteiro.');return;}
+  msg('Clonando o site inteiro a partir de '+url+' (até 20 páginas do mesmo domínio)...');
+  KLONE_CORE.clonarSite(url,20,function(p){msg('Página '+p.atual+'/'+p.limite+': '+p.url);})
+  .then(function(r){msg('Site clonado: '+r.paginas.length+' página(s), '+r.arquivos.length+' arquivos. Baixa em ZIP completo, pronto para qualquer repositório.');mostrarArquivos(r.arquivos,true);})
+  .catch(function(e){msg('Falhou: '+e.message);});
+}
+function clonarParte(){
+  msg('Clique no elemento que quer clonar. Ele fica destacado com a borda azul.');
+  chat.classList.remove('aberto');
+  KLONE_CORE.ativarSeletor(function(el){
+    chat.classList.add('aberto');
+    var html='<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Parte recriada</title></head><body>'+el.outerHTML+'</body></html>';
+    var d=KLONE_CORE.analisarHTML(html,location.href);
+    msg('Parte selecionada clonada: <'+el.tagName.toLowerCase()+'> com '+(el.textContent||'').trim().slice(0,80));
+    mostrarArquivos([{nome:'parte-recriada.html',conteudo:html},
+      {nome:'dados.json',conteudo:JSON.stringify(d,null,2)},
+      {nome:'relatorio.md',conteudo:'# Parte selecionada\n\nElemento: '+el.tagName+'\nTexto: '+(el.textContent||'').trim().slice(0,500)+'\n'}]);
+  });
+}
+function processarAnexos(arquivos){
+  Array.from(arquivos).forEach(function(file){
+    msg('Anexo recebido: '+file.name+' ('+file.size+' bytes). Classificando e recriando sozinho...',true);
+    KLONE_CORE.analisarAnexo(file).then(function(r){msg(r.resumo);mostrarArquivos(r.arquivos);})
+    .catch(function(e){msg('Não deu para analisar '+file.name+': '+e.message+'. Sem inventar resultado.');});
+  });
+}
+document.getElementById('iconeKlone').onclick=function(){chat.classList.toggle('aberto');
+  if(chat.classList.contains('aberto')&&!msgs.children.length)msg('Sou o Klone. Cole um link, toque num botão rápido ou anexe qualquer arquivo — botão, arrastar e soltar ou colar. Eu classifico, extraio, recrio e mostro os arquivos aqui com baixar e copiar.');};
+document.getElementById('fecharChat').onclick=function(){chat.classList.remove('aberto');};
+document.querySelectorAll('[data-acao]').forEach(function(b){b.onclick=function(){
+  var a=b.dataset.acao;
+  if(a==='pagina')clonarPagina(linkDoCampo());
+  else if(a==='site')clonarSite(linkDoCampo());
+  else if(a==='parte')clonarParte();
+  else if(a==='anexar')document.getElementById('campoAnexo').click();
+  else if(a==='baixar'){if(!ultimosArquivos.length)msg('Ainda não há arquivos gerados. Clone ou anexe algo primeiro.');
+    else{var d=KLONE_CORE.baixarArquivos(ultimosArquivos,{forcarZip:ultimoForcarZip,nomeZip:'clone-k-lone.zip'});msg('Baixando em modo '+d.modo+': '+d.motivo);}}
+  else if(a==='copiar'){var f=ultimosArquivos.find(function(x){return typeof x.conteudo==='string';});
+    if(f){navigator.clipboard&&navigator.clipboard.writeText(f.conteudo);msg('Código copiado: '+f.nome);}else msg('Nada para copiar ainda.');}
+};});
+document.getElementById('campoAnexo').onchange=function(e){processarAnexos(e.target.files);e.target.value='';};
+document.getElementById('btnEnviar').onclick=function(){
+  var v=document.getElementById('campoLink').value.trim();if(!v)return;msg(v,true);
+  if(/^https?:\/\//i.test(v))clonarPagina(v);else msg('Cole um link começando com http, ou use os botões rápidos e o anexo.');
+};
+['dragenter','dragover'].forEach(function(ev){chat.addEventListener(ev,function(e){e.preventDefault();chat.classList.add('arrastando');});});
+['dragleave','drop'].forEach(function(ev){chat.addEventListener(ev,function(e){e.preventDefault();chat.classList.remove('arrastando');});});
+chat.addEventListener('drop',function(e){if(e.dataTransfer.files.length)processarAnexos(e.dataTransfer.files);});
+document.addEventListener('paste',function(e){
+  if(!chat.classList.contains('aberto'))return;
+  var arquivos=Array.from(e.clipboardData.files||[]);
+  if(arquivos.length){e.preventDefault();processarAnexos(arquivos);}
+});
+document.getElementById('btnBaixarPagina').onclick=function(){KLONE_CORE.baixarUm({nome:'klone-clonador-browse-v3.html',conteudo:'<!doctype html>\n'+document.documentElement.outerHTML});};
+document.getElementById('btnCopiarPagina').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML);};
+</script></body></html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KLONE — Importador de Fontes e Mapa</title><style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#05010f;color:#e8e6ff;min-height:100vh}
+header{padding:18px;background:linear-gradient(90deg,#1a0533,#001a33);border-bottom:2px solid #00e5ff}
+h1{margin:0;font-size:22px;color:#00e5ff;text-shadow:0 0 12px #7c4dff}main{padding:16px;display:grid;gap:14px;max-width:980px;margin:auto}
+.card{background:#120826;border:1px solid #7c4dff;border-radius:14px;padding:14px;box-shadow:0 0 18px #311b92}
+input,select,textarea{width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #00e5ff;background:#0a0420;color:#fff}
+button{background:linear-gradient(90deg,#7c4dff,#00b0ff);color:#fff;border:0;padding:10px 16px;border-radius:10px;cursor:pointer;font-weight:700;margin:4px 4px 4px 0}
+pre{white-space:pre-wrap;background:#07021a;padding:12px;border-radius:10px;overflow:auto}.aviso{color:#ffd54f}li{margin:6px 0}</style></head><body><header><h1>⚡ KLONE — Importador de Fontes e Mapa</h1><p>Demo dark neon nova, codigo nosso. Pronuncia sem ponto nem traco. Conta, chave ou servidor: pronto para conectar, avisando, sem fingir.</p></header><main><section class="card"><h2>Importar fonte</h2>
+<input id="link" placeholder="Cole o link da plataforma (guardado como origem; leitura direta pode exigir servidor/conta)">
+<textarea id="texto" rows="7" placeholder="Ou cole aqui HTML, JSON, CSV ou texto com nomes de funcoes/secoes"></textarea>
+<input type="file" id="arquivo" accept=".html,.json,.csv,.txt">
+<button id="mapear">Extrair e mapear funcoes</button>
+<p class="aviso">Link sozinho nao e lido sem servidor: pronto para conectar, sem fingir. Anexar ou colar funciona agora.</p></section>
+<section class="card"><h2>Mapa funcao para IA dona</h2><pre id="saida">Nada ainda.</pre>
+<button id="baixar">Baixar mapa (ate 5 separados, acima ZIP)</button><button id="copiar">Copiar mapa</button></section></main><script src="modulo.js"></script><script>var M=window.KloneMapa,mapa=[],origem="";
+function baixarUm(nome,conteudo,tipo){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo||"text/plain"}));a.download=nome;a.click();}
+document.getElementById("arquivo").onchange=function(ev){var f=ev.target.files[0];if(!f)return;origem=f.name;f.text().then(function(t){document.getElementById("texto").value=t;});};
+document.getElementById("mapear").onclick=function(){
+ origem=document.getElementById("link").value||origem||"texto colado";
+ var funcoes=M.extrairFuncoes(document.getElementById("texto").value);
+ mapa=M.mapearFuncoes(funcoes);
+ document.getElementById("saida").textContent=M.gerarMapaMd(mapa,origem);
+ window.dispatchEvent(new CustomEvent("korvil:entrega",{detail:{ia:"klone",titulo:"Mapa de funcoes gerado",detalhe:mapa.length+" funcoes"}}));
+};
+document.getElementById("baixar").onclick=function(){
+ var arquivos=M.gerarArquivosMapa(mapa,origem);
+ if(M.decidirDownload(arquivos.length)==="zip")baixarUm("mapa-klone.zip",M.criarZipStore(arquivos),"application/zip");
+ else arquivos.forEach(function(a){baixarUm(a.nome,a.conteudo);});
+};
+document.getElementById("copiar").onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(document.getElementById("saida").textContent);};</script></body></html>

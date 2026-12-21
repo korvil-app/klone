@@ -223,3 +223,37 @@
     }
   });
 })();
+
+// Melhoria — parte interna e externa, ícone sempre, todos melhorar:
+// Interna: painel e configurações só para o KORVIL, com as APIs das IAs,
+// diferente da visão para clientes. Externa: visão para clientes, o app
+// da IA para clientes. Exemplo K-ONVERSA: interno abre painel e
+// configurações, sistema dele; externo abre rede social. Kai página
+// inicial é clone do Gemini junto com Meta, ChatGPT e todas as coisas
+// nele; K-B.D era do Supabase. Mesmo padrão para todos, sem mudar nada
+// e sem mexer nos index originais. Nas duas versões o ícone sempre aparece.
+(function(){"use strict";if(typeof window==="undefined"||typeof document==="undefined")return;
+ var REPO="klone",ICONE="https://korvil-app.github.io/"+REPO+"/icon.svg";
+ function modo(){var q=new URLSearchParams(location.search);if(q.has("externo"))return"externa";if(q.has("interno"))return"interna";return localStorage.getItem("korvil-modo-"+REPO)||"interna";}
+ function mostrar(){if(document.getElementById("korvil-icone-"+REPO))return;
+  var m=modo(),b=document.createElement("button");b.id="korvil-icone-"+REPO;
+  b.title=REPO+" — versão "+m+(m==="interna"?" (só para você)":" (clientes)");
+  b.style.cssText="position:fixed;left:10px;top:10px;z-index:99999;width:46px;height:46px;border-radius:50%;border:2px solid #19b7ff;background:#050b14;padding:2px;cursor:pointer";
+  b.innerHTML='<img src="'+ICONE+'" alt="'+REPO+'" style="width:100%;height:100%;border-radius:50%" onerror="this.outerHTML=\'<span style=&quot;color:#19b7ff;font-weight:bold&quot;>K</span>\'">';
+  b.onclick=function(){localStorage.setItem("korvil-modo-"+REPO,m==="interna"?"externa":"interna");location.reload();};
+  document.body.appendChild(b);
+  window.KORVIL_INTERNA_EXTERNA=window.KORVIL_INTERNA_EXTERNA||{};window.KORVIL_INTERNA_EXTERNA[REPO]={modo:m,icone:ICONE,interna:"página interna só para o KORVIL: acesso total, sistema, configurações, tudo geral, com as APIs das IAs",externa:"para clientes: nada privado, nada de comandos, só conteúdos relacionados aos clientes mesmos"};}
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mostrar);else mostrar();})();
+
+// Melhoria do ouvido do K-LONE — ouvir bem, entender e interpretar bem:
+// escuta contínua em pt-BR com alternativas, escolhe a frase de maior
+// confiança, guarda o que entendeu e interpreta nomes e comandos mesmo
+// sem acento, traço ou ponto, passando pelo konector para quem executa.
+(function(){"use strict";if(typeof window==="undefined")return;
+ window.KLONE_OUVIR_BEM={interpretar:function(texto){
+   var t=String(texto||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+   return{texto:texto,normalizado:t,linhaKod:"K- K-LONE konector K-ONVERSA Kai K-"};},
+  melhorAlternativa:function(resultado){
+   var melhor=null;for(var i=0;i<resultado.length;i++){var a=resultado[i];
+    if(!melhor||(a.confidence||0)>(melhor.confidence||0))melhor=a;}
+   return melhor?melhor.transcript:"";}};})();

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-LONE — Navegação Fantasma</title>
+<style>
+body{font-family:system-ui;background:#050b14;color:#e8f4ff;margin:0;padding:20px}
+h1{color:#19b7ff}button{background:#19b7ff;border:0;border-radius:10px;padding:11px 16px;margin:4px;cursor:pointer;font-weight:600}
+button.sec{background:#0b2745;color:#e8f4ff;border:1px solid #19b7ff}
+input{padding:11px;border-radius:10px;border:1px solid #19b7ff;background:#081426;color:#fff;width:min(560px,92vw)}
+#log{background:#081426;border:1px solid #19b7ff55;border-radius:12px;padding:12px;height:300px;overflow:auto;white-space:pre-wrap}
+iframe{width:100%;height:70vh;background:#fff;border:0;border-radius:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>K-LONE — Navegação Fantasma</h1>
+<p>A máquina navega sozinha clicando/seguindo menus, laterais e links do mesmo domínio, do topo ao rodapé. Você não precisa clicar nas páginas. No fim gera arquivo único navegável, inventário e ZIP.</p>
+<div><button id="preset-meta">Clonar developers.meta.com</button></div>
+<div style="margin:10px 0">
+<input id="url" placeholder="Endereço do site" value="https://developers.meta.com/">
+<input id="limite" type="number" value="60" min="1" max="500" style="width:90px" title="Limite de páginas">
+</div>
+<div>
+<button id="iniciar">Iniciar varredura</button>
+<button id="pausar" class="sec">Pausar</button>
+<button id="retomar" class="sec">Retomar</button>
+<button id="parar" class="sec">Parar</button>
+</div>
+<div>
+<button id="baixar-html">Baixar arquivo completo</button>
+<button id="copiar-html">Copiar código completo</button>
+<button id="baixar-zip">Baixar ZIP completo</button>
+<button id="baixar-json" class="sec">Baixar inventário JSON</button>
+<button id="baixar-md" class="sec">Baixar inventário Markdown</button>
+</div>
+<p id="status">Pronto, chefe.</p>
+<div id="log"></div>
+<iframe id="preview" title="Clone navegável"></iframe>
+<script src="fantasma.js"></script>
+<script>
+(function(){
+"use strict";
+var F=window.KLONE_FANTASMA,varredura=null,inventario=null,htmlClone="";
+var log=document.getElementById("log"),status=document.getElementById("status");
+function linha(t){log.textContent+=t+"\n";log.scrollTop=log.scrollHeight;}
+function baixar(nome,conteudo,tipo){var blob=conteudo instanceof Blob?conteudo:new Blob([conteudo],{type:tipo||"text/plain"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nome;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function pronto(inv){inventario=inv;htmlClone=F.gerarHtmlNavegavel(inv);document.getElementById("preview").srcdoc=htmlClone;status.textContent="Pronto: "+inv.totalPaginas+" páginas, "+inv.erros.length+" erros.";linha(status.textContent);}
+function comecar(inicio,sementes,limite){log.textContent="";inventario=null;htmlClone="";varredura=F.criarVarredura({inicio:inicio,sementes:sementes,limite:limite,aoProgresso:function(e){if(e.tipo==="abrindo"){status.textContent="Abrindo "+e.url;linha("→ "+e.url);}if(e.tipo==="pagina")linha("✓ "+(e.titulo||e.url)+" ("+e.feitas+"/"+e.limite+", fila "+e.fila+")");if(e.tipo==="erro")linha("✗ "+e.url+" — "+e.erro);if(e.tipo==="pausado")status.textContent="Pausado. "+e.feitas+" páginas, fila "+e.fila+".";}});varredura.iniciar().then(pronto);}
+document.getElementById("preset-meta").onclick=function(){var p=F.PRESETS["developers.meta.com"];document.getElementById("url").value=p.inicio;document.getElementById("limite").value=p.limitePadrao;linha("Preset Meta: áreas "+p.areas.join(", "));comecar(p.inicio,p.sementes,p.limitePadrao);};
+document.getElementById("iniciar").onclick=function(){comecar(document.getElementById("url").value.trim(),null,parseInt(document.getElementById("limite").value,10)||60);};
+document.getElementById("pausar").onclick=function(){if(varredura)varredura.pausar();};
+document.getElementById("retomar").onclick=function(){if(varredura)varredura.retomar();};
+document.getElementById("parar").onclick=function(){if(varredura)varredura.parar();};
+function precisa(){if(inventario)return true;status.textContent="Varre primeiro, chefe. Depois baixa/copia.";return false;}
+document.getElementById("baixar-html").onclick=function(){if(precisa())baixar("clone-klone.html",htmlClone,"text/html");};
+document.getElementById("copiar-html").onclick=function(){if(precisa())navigator.clipboard.writeText(htmlClone);};
+document.getElementById("baixar-zip").onclick=function(){if(precisa())baixar("clone-klone.zip",F.gerarZip(F.arquivosDoClone(inventario)));};
+document.getElementById("baixar-json").onclick=function(){if(precisa())baixar("inventario.json",JSON.stringify(inventario,null,2),"application/json");};
+document.getElementById("baixar-md").onclick=function(){if(precisa())baixar("inventario.md",F.inventarioMarkdown(inventario),"text/markdown");};
+})();
+</script>
+</body>
+</html>

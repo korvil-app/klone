@@ -1,0 +1,21 @@
+{
+ "manifest_version": 3,
+ "name": "K-LONE — capturar aba (K-PRINT)",
+ "version": "1.0.0",
+ "description": "Captura a aba atual logada (print K-PRINT + código + links) e manda pro K-MOTOR.",
+ "permissions": [
+  "activeTab",
+  "scripting",
+  "downloads"
+ ],
+ "host_permissions": [
+  "http://localhost:4317/*"
+ ],
+ "action": {
+  "default_popup": "popup.html",
+  "default_title": "K-LONE"
+ },
+ "background": {
+  "service_worker": "background.js"
+ }
+}

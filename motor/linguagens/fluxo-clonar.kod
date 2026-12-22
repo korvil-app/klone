@@ -1,0 +1,14 @@
+# K-O.D — fluxo de clonar do K-LONE (linguagem K, K-B.D traduz pra comando)
+# Cada linha é uma ordem do dono; o K-MOTOR executa na ordem.
+KLONE.receber link
+KMOTOR.escolher modo automatico        # completo se houver Chrome, senao leve
+KMOTOR.descobrir paginas mesmo-dominio # sitemap + links internos
+KMOTOR.abrir cada-pagina
+KMOTOR.rolar ate-o-fim                 # carrega o que e preguicoso/lazy
+KPRINT.capturar tela                   # K-O.R + K-EDITOR
+KMOTOR.clicar botoes-seguros           # nunca comprar/pagar/excluir/enviar
+KPRINT.capturar antes-e-depois
+KMOTOR.gravar rede apis-e-arquivos
+KMOTOR.reconstruir clone navegavel
+KMOTOR.relatorio pegou-faltou-bloqueado
+KLONE.entregar zip baixar-e-copiar

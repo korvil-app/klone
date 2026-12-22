@@ -1,0 +1,1 @@
+{"description":"K-MOTOR — motor próprio de clonagem do K-LONE (KORVIL). Sem dependências: Node puro + Chrome já instalado via CDP nosso.","engines":{"node":">=22"},"name":"k-motor","private":true,"scripts":{"leve":"node cli.mjs","python":"python3 motor.py","start":"node servidor.mjs"},"type":"module","version":"1.0.0"}

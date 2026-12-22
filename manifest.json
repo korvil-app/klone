@@ -1,21 +1,59 @@
 {
  "name": "K-LONE — Clonador KORVIL",
  "short_name": "K-LONE",
- "description": "Clona, extrai e recria qualquer site, app, programa e sistema",
- "id": "./index.html",
+ "lang": "pt-BR",
+ "description": "Robôs que navegam, clicam, capturam com K-PRINT e recriam sites. K-MOTOR próprio.",
  "start_url": "./index.html",
  "scope": "./",
+ "id": "./index.html",
  "display": "standalone",
- "orientation": "portrait",
  "background_color": "#000000",
  "theme_color": "#000000",
- "lang": "pt-BR",
+ "categories": [
+  "productivity",
+  "utilities"
+ ],
  "icons": [
   {
    "src": "icon.svg",
    "sizes": "any",
    "type": "image/svg+xml",
    "purpose": "any maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Novo robô",
+   "url": "./index.html#novo",
+   "icons": [
+    {
+     "src": "icon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "Meus clones",
+   "url": "./index.html#clones",
+   "icons": [
+    {
+     "src": "icon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
+  },
+  {
+   "name": "Capturas K-PRINT",
+   "url": "./index.html#kprint",
+   "icons": [
+    {
+     "src": "icon.svg",
+     "sizes": "any",
+     "type": "image/svg+xml"
+    }
+   ]
   }
  ]
 }

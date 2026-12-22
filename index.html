@@ -1,390 +1,529 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>K-LONE — Clonador KORVIL</title><meta name="theme-color" content="#000000">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
-<link rel="apple-touch-icon" href="data:image/webp;base64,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">
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>K-LONE — Clonador KORVIL com K-MOTOR próprio + K-PRINT</title>
+<meta name="description" content="K-LONE: robôs que navegam, clicam, capturam com K-PRINT e recriam sites. Motor próprio K-MOTOR.">
+<meta name="theme-color" content="#050505">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:radial-gradient(900px 480px at 50% -10%,#2b2b2b,#050505 62%);color:#fff}
-header{text-align:center;padding:24px 14px 6px;perspective:700px}
-header img{width:96px;height:96px;border-radius:22px;border:2px solid #c0c0c0;animation:flutua 4s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes flutua{0%,100%{transform:rotateY(-9deg) translateY(0)}50%{transform:rotateY(9deg) translateY(-7px)}}
-h1{margin:10px 0 2px;font-size:32px;letter-spacing:3px}p.sub{color:#bbb;margin:4px 0 14px}
-main{max-width:900px;margin:0 auto;padding:0 14px 44px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
-button{background:#fff;color:#000;border:0;border-radius:999px;padding:11px 17px;font-weight:800;font-size:15px;cursor:pointer}
-button.ghost{background:#1a1a1a;color:#fff;border:1px solid #555}
-.tabs button{background:#1a1a1a;color:#fff;border:1px solid #555}.tabs button.ativa{background:#fff;color:#000}
-input,textarea,select{width:100%;padding:13px 15px;border-radius:14px;border:1px solid #555;background:#141414;color:#fff;font-size:16px;margin:8px 0}
-textarea{min-height:120px}
-.card{background:#141414;border:1px solid #333;border-radius:18px;padding:16px;margin:14px 0}
-.card h3{margin:0 0 8px}.card p,.card li{color:#ccc;font-size:14.5px;line-height:1.5}
-iframe{width:100%;height:500px;border:1px solid #555;border-radius:16px;background:#fff}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-#status{color:#eee;text-align:center;padding:10px;min-height:24px}
-progress{width:100%;height:18px}
-.oculto{display:none}a{color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
-.ia{background:#161616;border:1px solid #3a3a3a;border-radius:16px;padding:14px;text-align:center}
-.ia b{display:block}.ia span{color:#aaa;font-size:12.5px;display:block;margin:5px 0 10px}
-.pagina{display:flex;gap:9px;align-items:flex-start;background:#101010;border:1px solid #333;border-radius:12px;padding:10px;margin:7px 0;word-break:break-all}
-.pagina input{width:auto;margin:3px 0 0}
-video,canvas.foto{width:100%;border-radius:16px;border:1px solid #555;background:#000}
-label{color:#ccc;font-size:14px}
-</style></head><body>
-<header><img src="data:image/webp;base64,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" alt="K-LONE">
-<h1>K-LONE</h1>
-<p class="sub">Clona, extrai e recria qualquer site, app, programa e sistema — personalizado e único, sem plágio.<br>
-Voz pela <b>K-ONVERSA</b> · Visão pelo <b>K-O.R</b> · Interligado com todas as IAs KORVIL</p>
-<div class="bar" style="justify-content:center">
-<button id="instalar">Baixar / Instalar app</button>
-<button class="ghost" id="btnVoz">Ativar voz e microfone</button>
-<button class="ghost" id="btnSom">Sons: ligados</button>
-<button class="ghost" onclick="baixarApp()">Baixar arquivo completo</button>
-<button class="ghost" onclick="copiarApp(this)">Copiar código completo</button>
-</div></header>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#050505;--panel:#101010;--panel2:#161616;--line:#3a3a3a;--txt:#ffffff;--mut:#c0c0c0;--rox:#c0c0c0;--rox2:#e8e8e8;--cyan:#c0c0c0;--ok:#ffffff;--warn:#c0c0c0;--err:#ffffff}
+html,body{height:100dvh;overflow:hidden;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:radial-gradient(900px 500px at 85% -10%,rgba(192,192,192,.35),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(255,255,255,.16),transparent 60%),var(--bg)}
+#app{display:flex;height:100dvh}
+aside{width:228px;flex:0 0 228px;background:rgba(16,16,16,.92);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:14px 10px;gap:4px;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.logo img{width:42px;height:42px;border-radius:10px;border:1px solid #3a3a3a;background:#000}
+.logo b{font-size:20px;letter-spacing:1px}.logo small{display:block;color:var(--mut);font-size:11px;letter-spacing:0}
+nav button{width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--mut);padding:10px 12px;border-radius:12px;font-size:14px;cursor:pointer}
+nav button:hover{color:var(--txt);background:var(--panel2)}
+nav button.on{color:#fff;background:linear-gradient(90deg,rgba(192,192,192,.45),rgba(255,255,255,.18));border-color:var(--line)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(5,5,5,.75);flex-wrap:wrap}
+header h1{font-size:17px;margin-right:auto}
+.btn{background:linear-gradient(90deg,#ffffff,#c0c0c0);color:#000;border:0;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.btn.sec{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+.btn:active{transform:scale(.98)}
+#telas{flex:1;overflow-y:auto;padding:16px}
+.tela{display:none;max-width:1100px;margin:0 auto}
+.tela.on{display:block}
+.card{background:rgba(22,22,22,.85);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:8px}.card p{color:var(--mut);font-size:13px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.num{font-size:30px;font-weight:800;color:var(--rox2)}
+input,select,textarea{width:100%;background:#0a0a0a;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 12px;font-size:14px;margin:6px 0}
+textarea{min-height:110px;resize:vertical}
+label{font-size:12px;color:var(--mut);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row .btn{flex:0 0 auto}
+.item{border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;background:rgba(10,10,10,.6)}
+.item b{font-size:14px}.item small{color:var(--mut);display:block;margin:3px 0;word-break:break-all}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11px;font-weight:800;border:1px solid var(--line);color:var(--cyan)}
+.tag.ok{color:var(--ok)}.tag.warn{color:var(--warn)}.tag.err{color:var(--err)}
+progress{width:100%;height:12px;accent-color:var(--rox)}
+#log,#motorLog{background:#050505;border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;max-height:240px;overflow-y:auto;color:#e8e8e8}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;word-break:break-word}
+th{background:var(--panel2);color:var(--rox2)}
+.aviso{border:1px solid var(--warn);color:#ffffff;background:rgba(192,192,192,.08);border-radius:14px;padding:12px;font-size:13px;line-height:1.5;margin-bottom:14px}
+iframe.kprint{width:100%;height:56dvh;border:1px solid var(--line);border-radius:16px;background:#000}
+.thumb{max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.treino-el{border:1px dashed var(--line);border-radius:10px;padding:9px;margin:6px 0;cursor:pointer;font-size:13px}
+.treino-el:hover,.treino-el.sel{border-color:var(--cyan);background:rgba(255,255,255,.1)}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#1a1a1a;border:1px solid var(--rox);color:#fff;padding:11px 18px;border-radius:99px;font-size:13px;font-weight:700;display:none;z-index:50;max-width:92vw;text-align:center}
+@media(max-width:760px){
+ #app{flex-direction:column}
+ aside{width:100%;flex:0 0 auto;flex-direction:row;align-items:center;overflow-x:auto;overflow-y:hidden;padding:8px}
+ .logo{padding:0 6px 0 0}.logo small{display:none}.logo b{font-size:16px}.logo img{width:32px;height:32px}
+ nav{display:flex;gap:4px}nav button{white-space:nowrap;width:auto;padding:8px 10px;font-size:12px}
+ header h1{font-size:14px;width:100%}
+ #telas{padding:10px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<aside>
+ <div class="logo"><img src="icon.svg" alt="K-LONE"><div><b>K-LONE</b><small>Clonador KORVIL · K-MOTOR próprio</small></div></div>
+ <nav id="menu"></nav>
+</aside>
 <main>
-<nav class="tabs">
-<button data-aba="site" class="ativa">Site inteiro</button>
-<button data-aba="pagina">Página específica</button>
-<button data-aba="arquivos">ZIP / pastas / arquivos</button>
-<button data-aba="codigo">Colar código</button>
-<button data-aba="ideia">Descrever ideia</button>
-<button data-aba="camera">Câmera K-O.R</button>
-<button data-aba="ias">Interligação IAs</button>
-<button data-aba="biblioteca">Meus clones</button>
-</nav>
+<header>
+ <h1 id="titulo">Início</h1>
+ <button class="btn sec" id="btnInstalar">⬇ Instalar app</button>
+ <button class="btn sec" id="btnCopiar">⧉ Copiar código completo</button>
+ <button class="btn" id="btnBaixar">⬇ Baixar arquivo completo</button>
+</header>
+<div id="telas">
 
-<section id="aba-site">
-<p style="color:#ccc">Envie só o link oficial: o K-LONE descobre as páginas e telas (sitemap + links internos), você escolhe e ele clona várias de uma vez.</p>
-<input id="urlSite" type="url" placeholder="Link oficial do site...">
-<div class="bar"><button onclick="descobrirPaginas()">Descobrir páginas</button>
-<button class="ghost" onclick="clonarSelecionadas()">Clonar páginas marcadas</button></div>
-<progress id="prog" value="0" max="100" class="oculto"></progress>
-<div id="paginas"></div>
+<section class="tela" id="t-inicio">
+ <div class="aviso"><b>Motor próprio K-MOTOR:</b> o cérebro de navegar, clicar, capturar (K-PRINT) e reconstruir é código KORVIL nosso, sem API do Browse. No modo completo ele dirige o Chrome/Chromium já instalado no PC (o navegador renderiza — ninguém cria um navegador do zero). Esta página sozinha não clica dentro de site alheio (CORS/login): cliques reais são pelo K-MOTOR no PC ou pela extensão na sua aba logada.</div>
+ <div class="grid">
+  <div class="card"><div class="num" id="nRobos">0</div><p>Robôs</p></div>
+  <div class="card"><div class="num" id="nClones">0</div><p>Meus clones</p></div>
+  <div class="card"><div class="num" id="nTarefas">0</div><p>Tarefas executadas</p></div>
+  <div class="card"><div class="num" id="nCapturas">0</div><p>Capturas K-PRINT</p></div>
+ </div>
+ <div class="card"><h2>⚡ Clonar agora</h2>
+  <label>Link do site inteiro ou de uma página específica</label>
+  <input id="urlRapida" placeholder="https://exemplo.com" inputmode="url">
+  <div class="row">
+   <select id="modoRapido">
+    <option value="auto">Automático (K-MOTOR se estiver ligado)</option>
+    <option value="completo">K-MOTOR completo — Chrome do PC, clica em tudo</option>
+    <option value="leve">K-MOTOR leve — sem navegador, site público</option>
+    <option value="navegador">Só esta página (reserva, sem cliques)</option>
+   </select>
+   <button class="btn" onclick="clonarRapido()">🤖 Criar robô e clonar</button>
+  </div>
+  <p id="estadoMotor">K-MOTOR: conferindo…</p>
+ </div>
+ <div class="card"><h2>Últimas tarefas</h2><div id="ultimasTarefas"></div></div>
 </section>
 
-<section id="aba-pagina" class="oculto">
-<input id="url" type="url" placeholder="Link da página específica que quer clonar...">
-<button onclick="clonarPagina()">Extrair e clonar só ela</button>
+<section class="tela" id="t-novo">
+ <div class="card"><h2>🤖 Novo robô / clone</h2>
+  <label>Nome do robô</label><input id="novoNome" placeholder="Ex.: Loja concorrente">
+  <label>Link (site inteiro ou página específica)</label><input id="novoUrl" placeholder="https://…" inputmode="url">
+  <div class="row">
+   <div><label>Alcance</label><select id="novoAlcance"><option value="site">Site inteiro (descobrir páginas)</option><option value="pagina">Só esta página</option></select></div>
+   <div><label>Máx. páginas</label><input id="novoMax" type="number" value="12" min="1" max="200"></div>
+   <div><label>Máx. cliques por página (motor completo)</label><input id="novoCliques" type="number" value="25" min="0" max="200"></div>
+  </div>
+  <label>Modo do K-MOTOR</label>
+  <select id="novoModo"><option value="auto">Automático</option><option value="completo">Completo — Chrome do PC, cliques e telas ocultas</option><option value="leve">Leve — Node/Python puro, sem navegador</option><option value="navegador">Só esta página (reserva)</option></select>
+  <label><input type="checkbox" id="novoVideo" style="width:auto"> Gravar vídeo das telas no K-PRINT (motor completo)</label>
+  <div class="row"><button class="btn" onclick="criarRoboEClonar()">Criar robô e executar</button>
+  <button class="btn sec" onclick="ir('treinar')">Treinar clicando antes</button></div>
+ </div>
+ <div class="card"><h2>📋 Colar código ou enviar arquivos</h2>
+  <textarea id="colarCodigo" placeholder="Cole HTML/código aqui e vira clone editável…"></textarea>
+  <div class="row"><button class="btn" onclick="cloneDoCodigo()">Criar clone do código</button>
+  <label class="btn sec" style="text-align:center">Enviar arquivos / ZIP<input type="file" id="arquivos" multiple accept=".html,.htm,.txt,.json,.csv,.zip,.md" hidden></label></div>
+  <p>ZIP é aberto aqui no aparelho (HTML/texto/JSON/CSV de dentro viram clone). Nada sobe pra servidor.</p>
+ </div>
+ <div class="card"><h2>Progresso em tempo real</h2><progress id="prog" value="0" max="100"></progress><div id="log">Pronto.</div></div>
 </section>
 
-<section id="aba-arquivos" class="oculto">
-<label>Enviar ZIP, arquivos ou códigos</label>
-<input id="arquivos" type="file" multiple>
-<label>Ou enviar uma pasta inteira</label>
-<input id="pasta" type="file" webkitdirectory multiple>
-<button onclick="processarArquivos()">Analisar e recriar cada coisa</button>
-<div id="listaArquivos"></div>
+<section class="tela" id="t-treinar">
+ <div class="card"><h2>🎯 Treinar clicando (Robot Studio K)</h2>
+  <p>Carregue a página, clique nos textos/botões que o robô deve pegar e dê nome ao campo. No motor completo, o treino vira cliques reais no Chrome do PC.</p>
+  <div class="row"><input id="treinoUrl" placeholder="https://…"><button class="btn" onclick="carregarTreino()">Carregar página</button></div>
+  <div class="row"><input id="treinoCampo" placeholder="Nome do campo (ex.: preco)"><select id="treinoTipo"><option value="texto">Texto</option><option value="link">Link</option><option value="imagem">Imagem</option><option value="clique">Clique (abrir tela oculta)</option></select></div>
+  <div id="treinoPreview"></div>
+  <h2 style="margin-top:12px">Passos treinados</h2><div id="treinoPassos"></div>
+  <div class="row"><input id="treinoNome" placeholder="Nome do robô treinado"><button class="btn" onclick="salvarRoboTreinado()">Salvar robô treinado</button></div>
+ </div>
 </section>
 
-<section id="aba-codigo" class="oculto">
-<textarea id="codigo" placeholder="Cole aqui o HTML/código do que quer clonar..."></textarea>
-<button onclick="clonarCodigo()">Analisar e recriar</button>
+<section class="tela" id="t-dados">
+ <div class="card"><h2>🗂 Tabela de dados (Table Studio K)</h2>
+  <p>Dados da última extração. Toque numa célula pra editar — salva sozinho.</p>
+  <div style="overflow-x:auto"><table id="tabelaDados"></table></div>
+  <div class="row" style="margin-top:10px"><button class="btn sec" onclick="addLinha()">+ Linha</button>
+  <button class="btn" onclick="exportarDados('csv')">Baixar CSV</button>
+  <button class="btn" onclick="exportarDados('json')">Baixar JSON</button>
+  <button class="btn sec" onclick="copiarDados()">Copiar dados</button></div>
+ </div>
 </section>
 
-<section id="aba-ideia" class="oculto">
-<textarea id="ideia" placeholder="Descreva o que quer recriar: loja, chat, dashboard, landing page, jogo..."></textarea>
-<button onclick="clonarIdeia()">Recriar do meu jeito</button>
+<section class="tela" id="t-prontos">
+ <div class="card"><h2>🧩 Robôs prontos</h2>
+  <label>Link onde o robô pronto vai trabalhar</label><input id="prontoUrl" placeholder="https://…">
+  <div class="grid" id="gradeProntos"></div>
+ </div>
 </section>
 
-<section id="aba-camera" class="oculto">
-<p style="color:#ccc">Visão do <b>K-O.R</b> atrás das cenas: abra a câmera, capture e o K-LONE analisa brilho e cores dominantes pra usar de referência no clone.</p>
-<video id="video" autoplay playsinline muted></video>
-<canvas id="foto" class="foto oculto"></canvas>
-<div class="bar"><button onclick="abrirCamera()">Abrir câmera</button>
-<button class="ghost" onclick="capturarFoto()">Capturar e analisar</button></div>
-<div id="analiseFoto"></div>
+<section class="tela" id="t-robos"><div class="card"><h2>🤖 Meus robôs</h2><div id="listaRobos"></div></div></section>
+
+<section class="tela" id="t-tarefas"><div class="card"><h2>▶ Tarefas / execuções</h2><div id="listaTarefas"></div></div></section>
+
+<section class="tela" id="t-monitoramento">
+ <div class="card"><h2>👁 Monitoramento</h2>
+  <p>Confere o link de tempos em tempos <b>com o app aberto</b> e avisa quando mudar. Pra monitorar com o app fechado, deixe o K-MOTOR ligado no PC.</p>
+  <div class="row"><input id="monUrl" placeholder="https://…"><input id="monMin" type="number" value="30" min="1" style="max-width:110px"><button class="btn" onclick="addMonitor()">Monitorar</button></div>
+  <div id="listaMonitores"></div>
+ </div>
 </section>
 
-<section id="aba-ias" class="oculto">
-<p style="color:#ccc">O K-LONE só <b>chama os comandos</b> de cada IA — cada uma guarda seus códigos e coisas no repositório dela. Toda operação fica registrada na memória.</p>
-<div class="grid" id="gradeIas"></div>
-<div class="card"><h3>Memória e histórico</h3><div id="historico"></div>
-<div class="bar"><button class="ghost" onclick="baixarHistorico()">Baixar memória</button></div></div>
+<section class="tela" id="t-clones"><div class="card"><h2>🧬 Meus clones</h2><div id="listaClones"></div></div></section>
+
+<section class="tela" id="t-kprint">
+ <div class="card"><h2>📸 Capturas K-PRINT</h2>
+  <p>K-PRINT é ferramenta da <b>K-O.R + K-EDITOR</b>; o K-LONE chama ele pra print/vídeo/OCR/cor das telas do clone. Casa dele: <a href="https://korvil-app.github.io/kor/kprint/" target="_blank" rel="noopener" style="color:var(--cyan)">kor/kprint</a></p>
+  <div class="row"><button class="btn" onclick="document.getElementById('frameKprint').src='https://korvil-app.github.io/kor/kprint/'">Abrir K-PRINT aqui</button>
+  <a class="btn sec" style="text-decoration:none;text-align:center" href="https://korvil-app.github.io/kor/kprint/" target="_blank" rel="noopener">Abrir em tela cheia</a>
+  <label class="btn sec" style="text-align:center">Guardar captura<input type="file" id="capArquivo" accept="image/*,video/*" hidden></label></div>
+  <iframe class="kprint" id="frameKprint" title="K-PRINT" loading="lazy"></iframe>
+  <div class="row" style="margin-top:10px"><select id="capClone"></select><button class="btn" onclick="capturarPreview()">Capturar prévia do clone</button></div>
+  <div id="listaCapturas"></div>
+ </div>
 </section>
 
-<section id="aba-biblioteca" class="oculto"><div id="biblioteca"></div></section>
-<div id="status"></div>
-<div id="resultado"></div>
-<p style="color:#888;font-size:13px;text-align:center">Limite honesto: o K-LONE extrai conteúdo, estrutura e funcionamento públicos e acessíveis e recria uma versão nova personalizada. Ele não pula login, paywall nem copia código fechado/proprietário.</p>
+<section class="tela" id="t-integracoes">
+ <div class="card"><h2>🔌 Integrações / API / Webhook</h2>
+  <label>Webhook seu (Make, Zapier, seu servidor…)</label><input id="webhook" placeholder="https://…">
+  <div class="row"><button class="btn" onclick="salvarWebhook()">Salvar webhook</button>
+  <button class="btn sec" onclick="enviarWebhook()">Enviar dados atuais agora</button></div>
+  <p style="margin-top:10px">API do K-MOTOR (no PC): <code>POST /clonar</code>, <code>GET /eventos</code> (tempo real), <code>GET /resultado</code> (ZIP), <code>GET /saude</code>. Clientes prontos em Node, Python, TypeScript, Go, Rust, Java, C#, PHP, Ruby, Swift, C e C++ ficam em <code>motor/linguagens/</code> do repo.</p>
+  <textarea id="apiExemplo" readonly></textarea>
+  <button class="btn sec" onclick="copiarTexto(document.getElementById('apiExemplo').value)">Copiar exemplo de API</button>
+ </div>
+</section>
+
+<section class="tela" id="t-extensao">
+ <div class="card"><h2>🧩 Extensão do Chrome</h2>
+  <p>Pra clonar a aba que você já está logado: a extensão captura a aba atual (print K-PRINT + código + links) e manda pro K-MOTOR ou baixa o pacote.</p>
+  <ol style="color:var(--mut);font-size:13px;line-height:1.9;padding-left:18px">
+   <li>Baixe a pasta <code>extensao/</code> do repo <b>korvil-app/klone</b></li>
+   <li>Chrome → <code>chrome://extensions</code> → Modo do desenvolvedor</li>
+   <li>“Carregar sem compactação” → escolha a pasta</li>
+   <li>Abra o site logado e clique no ícone K-LONE</li>
+  </ol>
+  <div class="row"><a class="btn" style="text-decoration:none;text-align:center" href="https://github.com/korvil-app/klone/tree/main/extensao" target="_blank" rel="noopener">Abrir pasta da extensão</a>
+  <a class="btn sec" style="text-decoration:none;text-align:center" href="https://github.com/korvil-app/klone/tree/main/motor" target="_blank" rel="noopener">Abrir pasta do K-MOTOR</a></div>
+ </div>
+</section>
+
+<section class="tela" id="t-config">
+ <div class="card"><h2>⚙ Configurações / K-MOTOR próprio</h2>
+  <label>Endereço do K-MOTOR no PC</label><input id="motorUrl" placeholder="http://localhost:4317">
+  <div class="row"><button class="btn" onclick="testarMotor()">Testar K-MOTOR</button>
+  <button class="btn sec" onclick="salvarConfig()">Salvar</button></div>
+  <p id="motorInfo">Modo ativo: conferindo…</p>
+  <p>Pra ligar no PC: baixe a pasta <code>motor/</code>, rode <code>iniciar.bat</code> (Windows) ou <code>./iniciar.sh</code> (Linux/Mac). Precisa só do Node; o modo completo usa o Chrome que já está instalado. Sem instalar navegador, o motor leve (Node ou Python) clona site público/estático.</p>
+  <div id="motorLog">Sem execução do motor ainda.</div>
+  <div class="row" id="motorDownload"></div>
+ </div>
+ <div class="card"><h2>Limite honesto</h2>
+  <p>Clona visual, telas, cliques, código da frente e dados vistos. Servidor, banco de dados e código fechado do site não vêm pelo navegador — a lógica é recriada pelo comportamento (K-B.D). Login, captcha e DRM podem bloquear. Use em site seu ou público.</p>
+  <p style="margin-top:8px">Versões antigas continuam no repo: <a href="app/" style="color:var(--cyan)">app/</a> · <a href="clonador-browse-v3/" style="color:var(--cyan)">clonador-browse-v3/</a> · <a href="automacao/" style="color:var(--cyan)">automacao/</a></p>
+ </div>
+</section>
+
+</div>
 </main>
+</div>
+<div id="toast"></div>
 <script>
-var IAS=[{"nome": "K-A.I", "repo": "kai", "url": "https://korvil-app.github.io/kai/", "func": "Ideias e arquitetura"}, {"nome": "K-B.D", "repo": "kbd", "url": "https://korvil-app.github.io/kbd/", "func": "Lógica e dados"}, {"nome": "K-O.R", "repo": "kor", "url": "https://korvil-app.github.io/kor/", "func": "Câmeras, visual e construção"}, {"nome": "SISTEMA K", "repo": "sistemak", "url": "https://korvil-app.github.io/sistemak/", "func": "Documentos e serviços"}, {"nome": "K-TP", "repo": "ktp", "url": "https://korvil-app.github.io/ktp/", "func": "Treinamento Personalizado"}, {"nome": "K-AFORTUNADO", "repo": "kafortunado", "url": "https://korvil-app.github.io/kafortunado/", "func": "Finanças e empreendedorismo"}, {"nome": "K-ALMA", "repo": "kalma", "url": "https://korvil-app.github.io/kalma/", "func": "Saúde e beleza"}, {"nome": "S.O.K.", "repo": "sok", "url": "https://korvil-app.github.io/sok/", "func": "Sistema Operacional KORVIL"}, {"nome": "Alfa", "repo": "alfa", "url": "https://korvil-app.github.io/alfa/", "func": "Fonte e laboratório"}, {"nome": "Ômega", "repo": "omega", "url": "https://korvil-app.github.io/omega/", "func": "Executa e conclui"}, {"nome": "Forja", "repo": "forja", "url": "https://korvil-app.github.io/forja/", "func": "Gera e cria"}, {"nome": "K.L", "repo": "kloja", "url": "https://korvil-app.github.io/kloja/", "func": "KORVIL Loja"}, {"nome": "K-OMFOME", "repo": "komfome", "url": "https://korvil-app.github.io/komfome/", "func": "Comida e delivery"}, {"nome": "K-ONVERSA", "repo": "konversa", "url": "https://korvil-app.github.io/konversa/", "func": "Voz e conversa de todas"}, {"nome": "K-EDITOR", "repo": "keditor", "url": "https://korvil-app.github.io/keditor/", "func": "Imagem e vídeo"}, {"nome": "K-LONE", "repo": "klone", "url": "https://korvil-app.github.io/klone/", "func": "Clona, extrai e recria"}];
-var cloneAtual=null,pacote=[],paginasDescobertas=[],instalador=null,somLigado=true,vozLigada=false,reconhecedor=null,paletaFoto=null;
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
-function status(t,falar){document.getElementById('status').textContent=t;if(falar!==false)falarTexto(t);}
-function bip(f){if(!somLigado)return;try{var ctx=new (window.AudioContext||window.webkitAudioContext)();var o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f||880;g.gain.value=.06;o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.12);}catch(e){}}
-document.getElementById('btnSom').onclick=function(){somLigado=!somLigado;this.textContent='Sons: '+(somLigado?'ligados':'desligados');};
-function memoria(){try{return JSON.parse(localStorage.getItem('k-lone-memoria')||'{"historico":[],"preferencias":{}}');}catch(e){return{historico:[],preferencias:{}};}}
-function registrar(acao,detalhe){var m=memoria();m.historico.unshift({quando:new Date().toLocaleString('pt-BR'),acao:acao,detalhe:detalhe||''});m.historico=m.historico.slice(0,100);try{localStorage.setItem('k-lone-memoria',JSON.stringify(m));}catch(e){}mostrarHistorico();}
-function aprender(chave,valor){var m=memoria();m.preferencias[chave]=valor;try{localStorage.setItem('k-lone-memoria',JSON.stringify(m));}catch(e){}}
-addEventListener('beforeinstallprompt',function(e){e.preventDefault();instalador=e;});
-document.getElementById('instalar').onclick=function(){if(instalador){instalador.prompt();}else{baixarApp();status('Arquivo baixado. Pra instalar como app de verdade, abra o link do K-LONE no Chrome e toque neste botão.');}};
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
-document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
- document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('ativa',x===b);});
- ['site','pagina','arquivos','codigo','ideia','camera','ias','biblioteca'].forEach(function(a){document.getElementById('aba-'+a).classList.toggle('oculto',a!==b.dataset.aba);});
- if(b.dataset.aba==='biblioteca')mostrarBiblioteca();
- if(b.dataset.aba==='ias'){mostrarIas();mostrarHistorico();}
- bip(660);
-};});
-/* VOZ — sistema K-ONVERSA */
-function falarTexto(t){if(!vozLigada||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);}catch(e){}}
-document.getElementById('btnVoz').onclick=function(){
- vozLigada=!vozLigada;this.textContent=vozLigada?'Voz e microfone: ligados (diga KLONE)':'Ativar voz e microfone';
- if(vozLigada){falarTexto('K-LONE ouvindo. Diga KLONE e o comando.');iniciarMicrofone();registrar('Voz K-ONVERSA ativada');}
- else if(reconhecedor){try{reconhecedor.stop();}catch(e){}}
-};
-function iniciarMicrofone(){
- var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){status('Este navegador não tem reconhecimento de voz. A voz de resposta continua funcionando.');return;}
- reconhecedor=new SR();reconhecedor.lang='pt-BR';reconhecedor.continuous=true;reconhecedor.interimResults=false;
- reconhecedor.onresult=function(ev){
-  var texto=ev.results[ev.results.length-1][0].transcript.toLowerCase();
-  if(texto.indexOf('klone')<0&&texto.indexOf('clone')<0)return;
-  bip(990);registrar('Comando de voz',texto);
-  if(texto.indexOf('baixar')>=0)baixarClone();
-  else if(texto.indexOf('câmera')>=0||texto.indexOf('camera')>=0){document.querySelector('[data-aba="camera"]').click();abrirCamera();}
-  else if(texto.indexOf('clonar')>=0)descobrirPaginas();
-  else falarTexto('Estou aqui. Posso clonar site, página, arquivos e usar a câmera do K-O.R.');
- };
- reconhecedor.onend=function(){if(vozLigada)setTimeout(function(){try{reconhecedor.start();}catch(e){}},600);};
- try{reconhecedor.start();}catch(e){}
+"use strict";
+const $=id=>document.getElementById(id);
+const TELAS=[["inicio","🏠 Início"],["novo","➕ Novo robô/clone"],["treinar","🎯 Treinar clicando"],["dados","🗂 Tabela de dados"],["prontos","🧩 Robôs prontos"],["robos","🤖 Meus robôs"],["tarefas","▶ Tarefas"],["monitoramento","👁 Monitoramento"],["clones","🧬 Meus clones"],["kprint","📸 Capturas K-PRINT"],["integracoes","🔌 Integrações/API"],["extensao","🧩 Extensão"],["config","⚙ Config / K-MOTOR"]];
+let S={robos:[],tarefas:[],clones:[],capturas:[],monitores:[],dados:{colunas:["Texto","Link"],linhas:[]},config:{motor:"http://localhost:4317",webhook:""},treino:[]};
+try{const salvo=JSON.parse(localStorage.getItem("klone_browse_v4")||"null");if(salvo)S=Object.assign(S,salvo);}catch(e){}
+function salvar(){try{localStorage.setItem("klone_browse_v4",JSON.stringify(S));}catch(e){S.capturas=S.capturas.map(c=>({...c,dataUrl:""}));try{localStorage.setItem("klone_browse_v4",JSON.stringify(S));}catch(_){}}}
+function toast(m){const t=$("toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200);}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function log(m){const el=$("log");el.textContent+="\n"+new Date().toLocaleTimeString("pt-BR")+"  "+m;el.scrollTop=el.scrollHeight;}
+function ir(tela){document.querySelectorAll(".tela").forEach(e=>e.classList.remove("on"));$("t-"+tela).classList.add("on");
+ document.querySelectorAll("#menu button").forEach(b=>b.classList.toggle("on",b.dataset.t===tela));
+ $("titulo").textContent=(TELAS.find(t=>t[0]===tela)||[])[1]||"K-LONE";location.hash=tela;render();}
+$("menu").innerHTML=TELAS.map(t=>`<button data-t="${t[0]}" onclick="ir('${t[0]}')">${t[1]}</button>`).join("");
+
+/* ---------- extração (reserva no navegador; caminho principal é o K-MOTOR) ---------- */
+async function lerPagina(url){
+ const r=await fetch("https://r.jina.ai/"+url,{headers:{"Accept":"text/plain"}});
+ if(!r.ok)throw new Error("leitor respondeu "+r.status);
+ return await r.text();
 }
-/* EXTRAÇÃO E CLONE */
-function gerarClone(titulo,textos,links,imagens,origem,logica){
- var cor=paletaFoto?paletaFoto[0]:'#ffffff';
- var secs=textos.slice(0,14).map(function(t){return '<section><p>'+esc(t)+'</p></section>';}).join('');
- var imgs=imagens.slice(0,10).map(function(i){return '<img src="'+esc(i)+'" style="max-width:100%;border-radius:14px;margin:8px 0">';}).join('');
- var lnks=links.slice(0,30).map(function(l){return '<li><a href="'+esc(l.url)+'">'+esc(l.texto||l.url)+'</a></li>';}).join('');
- return '<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
- +'<title>'+esc(titulo)+' — versão K-LONE</title><style>body{margin:0;font-family:system-ui,Arial;background:#0a0a0a;color:#fff}'
- +'header{text-align:center;padding:34px 16px;background:linear-gradient(180deg,#262626,#0a0a0a);border-bottom:3px solid '+cor+'}h1{font-size:34px;margin:0}'
- +'main{max-width:840px;margin:0 auto;padding:18px}section{background:#161616;border:1px solid #444;border-radius:16px;padding:16px;margin:12px 0}'
- +'a{color:#fff}footer{text-align:center;color:#999;padding:24px}</style></head><body>'
- +'<header><h1>'+esc(titulo)+'</h1><p>Recriado pelo K-LONE — personalizado e único</p></header><main>'
- +imgs+secs+(logica?'<section><h2>Estrutura e lógica detectadas</h2><p>'+esc(logica)+'</p></section>':'')
- +(lnks?'<section><h2>Links extraídos</h2><ul>'+lnks+'</ul></section>':'')
- +'</main><footer>Origem analisada: '+esc(origem)+' · KORVIL</footer><script src="sistema/commit-tempo-real.js"></script><!-- KORVIL formato app 2026-12-14: faixa compacta no topo, sem rolagem de pagina, centro menor -->
-<style>html,body{height:100dvh!important;max-height:100dvh;overflow:hidden!important}body{box-sizing:border-box;padding-top:30px!important}
-#korvil-faixa{position:fixed;top:0;left:0;right:0;height:30px;z-index:99999;display:flex;align-items:center;gap:10px;padding:0 10px;background:rgba(5,5,16,.94);color:#fff;font:12px system-ui,Arial;border-bottom:1px solid #e5e7eb}
-#korvil-faixa b{color:#e5e7eb;white-space:nowrap}#korvil-faixa a{color:#fff;text-decoration:none;white-space:nowrap}
-#korvil-faixa button{margin-left:auto;background:#e5e7eb;color:#000;border:0;border-radius:999px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}
-@media(max-width:560px){#korvil-faixa{gap:7px;font-size:11px}#korvil-faixa .opcional{display:none}}</style>
-<nav id="korvil-faixa"><b>K-LONE</b><a href="evolucao/">Evolução</a><a href="sistema/">Sistema</a><a class="opcional" href="https://korvil-app.github.io/klone/">K-LONE</a><button id="korvil-instalar" type="button">Instalar app</button></nav>
-<script>(function(){var p=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;});
-document.getElementById('korvil-instalar').onclick=function(){if(p){p.prompt();}else{alert('Abra no Chrome e toque em Instalar app quando o navegador liberar.');}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}})();</script>
-<style>/* KORVIL largura cheia legivel 2026-12-14 */html,body{width:100%;height:100dvh;overflow:hidden}#korvil-faixa{height:36px!important;font-size:14px!important;padding:0 14px!important}body{padding-top:36px!important}main,.grid{width:100%;max-width:100%;box-sizing:border-box}body{font-size:16px;line-height:1.45}@media(max-width:640px){#korvil-faixa{font-size:13px!important;gap:8px!important}}</style><script src="https://korvil-app.github.io/konversa/anuncios/anuncios-korvil.js" data-ia="klone"></script></body></html>';
-}
-function analisarTexto(txt,url){
- var titulo=(txt.match(/^Title:\s*(.+)$/m)||[])[1]||url;
- var links=[],imagens=[],textos=[];
- txt.replace(/!\[([^\]]*)\]\((https?:[^)]+)\)/g,function(m,t,u){imagens.push(u);return m;});
- txt.replace(/\[([^\]]*)\]\((https?:[^)]+)\)/g,function(m,t,u){links.push({texto:t,url:u});return m;});
- txt.split('\n').forEach(function(l){l=l.replace(/[#>*`]/g,'').trim();
-  if(l.length>60&&!/^Title:|^URL Source:/.test(l))textos.push(l);});
- var logica='Página com '+textos.length+' blocos de texto, '+links.length+' links e '+imagens.length+' imagens. '
-  +(links.length>15?'Navegação rica, provável site com várias telas. ':'')
-  +(imagens.length>5?'Visual forte, galeria ou vitrine. ':'')
-  +'Fluxo recriado: topo, conteúdo em seções, links e rodapé.';
- return{titulo:titulo,textos:textos,links:links,imagens:imagens,logica:logica};
-}
-function extrair(url){return fetch('https://r.jina.ai/'+url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});}
-function salvarClone(c){var bib=[];try{bib=JSON.parse(localStorage.getItem('k-lone-clones')||'[]');}catch(e){}
- bib.unshift(c);try{localStorage.setItem('k-lone-clones',JSON.stringify(bib.slice(0,40)));}catch(e){}}
-function mostrar(titulo,dados,clone){
- cloneAtual={titulo:titulo,html:clone,quando:new Date().toLocaleString('pt-BR')};salvarClone(cloneAtual);
- document.getElementById('resultado').innerHTML='<div class="card"><h3>Extraído pelo K-LONE</h3>'+dados+'</div>'
- +'<div class="bar"><button onclick="baixarClone()">Baixar clone</button>'
- +'<button class="ghost" onclick="copiarClone(this)">Copiar código do clone</button></div><iframe id="previa"></iframe>';
- document.getElementById('previa').srcdoc=clone;bip(1175);
- status('Clone pronto e salvo automaticamente em Meus clones.');
-}
-function normalizarUrl(u){u=u.trim();if(u&&!/^https?:\/\//.test(u))u='https://'+u;return u;}
-function clonarPagina(){
- var url=normalizarUrl(document.getElementById('url').value);
- if(!url){status('Cole o link da página primeiro.');return;}
- status('K-LONE entrando e extraindo a página...');registrar('Clonar página',url);aprender('ultimaUrl',url);
- extrair(url).then(function(txt){var d=analisarTexto(txt,url);
-  mostrar(d.titulo,'<p><b>Título:</b> '+esc(d.titulo)+'</p><p><b>Textos:</b> '+d.textos.length+' · <b>Links:</b> '+d.links.length+' · <b>Imagens:</b> '+d.imagens.length+'</p><p>'+esc(d.logica)+'</p>',
-   gerarClone(d.titulo,d.textos,d.links,d.imagens,url,d.logica));
- }).catch(function(){status('Não consegui entrar nesse link. Confira o endereço ou cole o código na aba Colar código.');});
-}
-function descobrirPaginas(){
- var url=normalizarUrl(document.getElementById('urlSite').value);
- if(!url){status('Cole o link oficial do site primeiro.');return;}
- status('Descobrindo páginas e telas do site...');registrar('Descobrir páginas',url);
- var origem;try{origem=new URL(url).origin;}catch(e){status('Link inválido.');return;}
- var achadas={};achadas[url]=1;
- var tarefas=[extrair(url).then(function(txt){analisarTexto(txt,url).links.forEach(function(l){
-   try{var u=new URL(l.url);if(u.origin===origem)achadas[u.origin+u.pathname]=1;}catch(e){}});}).catch(function(){}),
-  extrair(origem+'/sitemap.xml').then(function(txt){
-   (txt.match(/https?:\/\/[^\s<>"')]+/g)||[]).forEach(function(u){try{var x=new URL(u);if(x.origin===origem)achadas[x.origin+x.pathname]=1;}catch(e){}});}).catch(function(){})];
- Promise.all(tarefas).then(function(){
-  paginasDescobertas=Object.keys(achadas).slice(0,60);
-  document.getElementById('paginas').innerHTML='<div class="card"><h3>'+paginasDescobertas.length+' páginas/telas encontradas</h3>'
-   +paginasDescobertas.map(function(u,i){return '<label class="pagina"><input type="checkbox" class="selPagina" value="'+esc(u)+'"'+(i<10?' checked':'')+'><span>'+esc(u)+'</span></label>';}).join('')
-   +'<p>Marque as que quer e toque em Clonar páginas marcadas.</p></div>';
-  status(paginasDescobertas.length+' páginas encontradas. Escolha e clone.');
- });
-}
-function clonarSelecionadas(){
- var urls=[].map.call(document.querySelectorAll('.selPagina:checked'),function(c){return c.value;});
- if(!urls.length){status('Marque pelo menos uma página.');return;}
- pacote=[];var prog=document.getElementById('prog');prog.classList.remove('oculto');prog.value=0;
- registrar('Clonar site',urls.length+' páginas');
- var fila=urls.slice(),feitas=0;
- function proxima(){
-  if(!fila.length){prog.value=100;mostrarPacote();return;}
-  var url=fila.shift();status('Clonando '+(feitas+1)+' de '+urls.length+': '+url,false);
-  extrair(url).then(function(txt){var d=analisarTexto(txt,url);
-   var c={titulo:d.titulo,url:url,html:gerarClone(d.titulo,d.textos,d.links,d.imagens,url,d.logica),
-    relatorio:{textos:d.textos.length,links:d.links.length,imagens:d.imagens.length,logica:d.logica},quando:new Date().toLocaleString('pt-BR')};
-   pacote.push(c);salvarClone(c);
-  }).catch(function(){pacote.push({titulo:'Não acessível',url:url,html:'',relatorio:{erro:'não foi possível extrair'}});})
-  .then(function(){feitas++;prog.value=Math.round(feitas/urls.length*100);proxima();});
+function extrair(md,url){
+ const titulo=(md.match(/^Title:\s*(.+)$/m)||md.match(/^#\s+(.+)$/m)||[])[1]||new URL(url).hostname;
+ const links=[],imagens=[],titulos=[],textos=[],tabelas=[];
+ for(const m of md.matchAll(/!\[([^\]]*)\]\(([^)\s]+)\)/g))imagens.push({alt:m[1],src:m[2]});
+ for(const m of md.matchAll(/(?<!!)\[([^\]]+)\]\((https?:[^)\s]+)\)/g))links.push({texto:m[1].trim(),href:m[2]});
+ for(const linha of md.split("\n")){
+  const l=linha.trim();
+  if(/^#{1,3}\s/.test(l))titulos.push(l.replace(/^#+\s*/,""));
+  else if(l.startsWith("|")&&l.endsWith("|")&&!/^[\|\s:\-]+$/.test(l))tabelas.push(l.split("|").slice(1,-1).map(c=>c.trim()));
+  else if(l.length>45&&!l.startsWith("!")&&!l.startsWith("[")&&!/^(Title|URL Source|Published|Markdown Content):/.test(l))textos.push(l.replace(/\[([^\]]+)\]\([^)]+\)/g,"$1"));
  }
- proxima();
+ return {url,titulo:titulo.trim(),links,imagens,titulos,textos:textos.slice(0,120),tabelas};
 }
-function mostrarPacote(){
- var ok=pacote.filter(function(c){return c.html;});
- document.getElementById('resultado').innerHTML='<div class="card"><h3>Pacote de clones: '+ok.length+' de '+pacote.length+' páginas</h3>'
- +pacote.map(function(c,i){return '<p><b>'+esc(c.titulo)+'</b><br>'+esc(c.url)
-  +(c.html?' <button class="ghost" onclick="baixarDoPacote('+i+')">Baixar</button> <button class="ghost" onclick="verDoPacote('+i+')">Ver</button>':' — não acessível')+'</p>';}).join('')
- +'<div class="bar"><button onclick="baixarRelatorio()">Baixar relatório completo</button></div></div><div id="previaPacote"></div>';
- status('Site clonado: '+ok.length+' páginas recriadas e salvas em Meus clones.');bip(1318);
+function hashTxt(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(16);}
+async function descobrir(url,max){
+ const host=new URL(url).hostname,achadas=new Set([url]);
+ try{const sm=await lerPagina(new URL("/sitemap.xml",url).href);
+  for(const m of sm.matchAll(/https?:\/\/[^\s<>"')]+/g)){try{if(new URL(m[0]).hostname===host)achadas.add(m[0]);}catch(e){}}
+ }catch(e){}
+ return [...achadas].slice(0,max);
 }
-function baixarDoPacote(i){baixarArquivo(pacote[i].html,'clone-'+(i+1)+'.html');}
-function verDoPacote(i){cloneAtual=pacote[i];document.getElementById('previaPacote').innerHTML='<iframe id="previa"></iframe>';document.getElementById('previa').srcdoc=pacote[i].html;}
-function baixarRelatorio(){baixarArquivo(JSON.stringify(pacote.map(function(c){return{titulo:c.titulo,url:c.url,relatorio:c.relatorio};}),null,1),'relatorio-k-lone.json');}
-/* ARQUIVOS, PASTAS E ZIP */
-function carregarJSZip(){
- if(window.JSZip)return Promise.resolve(window.JSZip);
- return new Promise(function(res,rej){var s=document.createElement('script');
-  s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-  s.onload=function(){res(window.JSZip);};s.onerror=rej;document.head.appendChild(s);});
+function montarClone(nome,paginas){
+ const nav=paginas.map((p,i)=>`<a href="#p${i}">${esc(p.titulo)}</a>`).join("");
+ const corpo=paginas.map((p,i)=>`<section id="p${i}"><h2>${esc(p.titulo)}</h2><small>${esc(p.url)}</small>${
+  p.imagens.slice(0,24).map(im=>`<img src="${esc(im.src)}" alt="${esc(im.alt)}" loading="lazy">`).join("")}${
+  p.titulos.map(t=>`<h3>${esc(t)}</h3>`).join("")}${
+  p.textos.map(t=>`<p>${esc(t)}</p>`).join("")}${
+  p.links.length?`<h3>Links</h3><ul>${p.links.slice(0,80).map(l=>`<li><a href="${esc(l.href)}">${esc(l.texto||l.href)}</a></li>`).join("")}</ul>`:""}</section>`).join("");
+ return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(nome)} — clone K-LONE</title><style>body{font-family:system-ui;background:#0a0a0a;color:#ffffff;margin:0}header{position:sticky;top:0;background:#141414;padding:14px}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:#e8e8e8}main{max-width:960px;margin:auto;padding:18px}section{border:1px solid #3a3a3a;border-radius:16px;padding:16px;margin:16px 0}img{max-width:100%;border-radius:12px;margin:8px 0}a{color:#c0c0c0}p{line-height:1.6;color:#d9d9d9}small{color:#c0c0c0}</style></head><body><header><h1>${esc(nome)}</h1><nav>${nav}</nav></header><main>${corpo}<footer><small>Recriado pelo K-LONE (KORVIL) a partir de conteúdo público/seu.</small></footer></main></body></html>`;
 }
-function ehTexto(nome){return /\.(html?|css|js|ts|json|md|txt|py|java|kt|swift|c|cpp|cs|go|rs|php|rb|sql|sh|xml|csv)$/i.test(nome);}
-function processarArquivos(){
- var lista=[].slice.call(document.getElementById('arquivos').files).concat([].slice.call(document.getElementById('pasta').files));
- if(!lista.length){status('Escolha um ZIP, arquivos ou uma pasta primeiro.');return;}
- status('Analisando '+lista.length+' arquivo(s)...');registrar('Arquivos enviados',lista.length+' arquivos');
- var itens=[];
- var tarefas=lista.map(function(f){
-  if(/\.zip$/i.test(f.name)){
-   return carregarJSZip().then(function(JSZip){return JSZip.loadAsync(f);}).then(function(zip){
-    var nomes=Object.keys(zip.files).filter(function(n){return !zip.files[n].dir;});
-    return Promise.all(nomes.slice(0,60).map(function(n){
-     if(ehTexto(n))return zip.files[n].async('string').then(function(t){itens.push({nome:n,texto:t});});
-     itens.push({nome:n,texto:''});return null;
-    }));
-   }).catch(function(){itens.push({nome:f.name,texto:'',erro:'ZIP não abriu neste navegador'});});
+function novaTarefa(nome){const t={id:id(),nome,status:"rodando",progresso:0,log:[],criado:new Date().toISOString()};S.tarefas.unshift(t);salvar();return t;}
+function fimTarefa(t,ok,msg){t.status=ok?"pronto":"erro";t.progresso=100;t.log.push(msg);salvar();render();}
+
+async function clonarNoNavegador(robo,tarefa){
+ const max=robo.alcance==="pagina"?1:(robo.maxPaginas||12);
+ log("Descobrindo páginas de "+robo.url+" …");
+ let urls=[robo.url];
+ if(max>1){urls=await descobrir(robo.url,max);log(urls.length+" página(s) na fila.");}
+ const paginas=[];
+ for(let i=0;i<urls.length;i++){
+  log("Lendo "+(i+1)+"/"+urls.length+": "+urls[i]);
+  try{paginas.push(extrair(await lerPagina(urls[i]),urls[i]));}catch(e){log("Falhou "+urls[i]+": "+e.message);}
+  tarefa.progresso=Math.round((i+1)/urls.length*100);$("prog").value=tarefa.progresso;salvar();
+  if(i===0&&paginas.length&&max>1){ /* soma links internos da 1ª página */
+   const host=new URL(robo.url).hostname;
+   for(const l of paginas[0].links){try{if(new URL(l.href).hostname===host&&!urls.includes(l.href)&&urls.length<max)urls.push(l.href);}catch(e){}}
   }
-  if(ehTexto(f.name)||f.type.indexOf('text')===0)return f.text().then(function(t){itens.push({nome:f.webkitRelativePath||f.name,texto:t});});
-  itens.push({nome:f.webkitRelativePath||f.name,texto:''});return null;
+ }
+ if(!paginas.length)throw new Error("nenhuma página pôde ser lida");
+ const html=montarClone(robo.nome,paginas);
+ const clone={id:id(),nome:robo.nome,url:robo.url,html:html.slice(0,600000),paginas:paginas.map(p=>p.url),criado:new Date().toISOString()};
+ S.clones.unshift(clone);
+ const tab=paginas.find(p=>p.tabelas.length>1);
+ S.dados=tab?{colunas:tab.tabelas[0],linhas:tab.tabelas.slice(1)}
+   :{colunas:["Texto","Link"],linhas:paginas.flatMap(p=>p.links.slice(0,60).map(l=>[l.texto,l.href]))};
+ robo.ultimaExecucao=new Date().toISOString();robo.dados=S.dados;
+ salvar();log("Clone pronto: "+paginas.length+" página(s). Veja em Meus clones e Tabela de dados.");
+ return clone;
+}
+
+/* ---------- K-MOTOR próprio ---------- */
+async function testarMotor(){
+ const base=($("motorUrl").value||S.config.motor).replace(/\/$/,"");
+ try{const r=await fetch(base+"/saude");const j=await r.json();
+  const txt=`K-MOTOR próprio ligado ✔ modo completo (Chrome): ${j.chrome?"sim":"não achei Chrome — motor leve ativo"} · leve: sim · fila: ${j.fila}`;
+  $("estadoMotor").textContent=txt;$("motorInfo").textContent="Modo ativo: "+(j.chrome?"completo disponível (cliques reais) + leve":"leve (sem navegador)");toast("K-MOTOR respondeu ✔");return j;
+ }catch(e){$("estadoMotor").textContent="K-MOTOR desligado ou inacessível em "+base+" — ligue no PC (pasta motor/) ou use o modo reserva desta página.";
+  $("motorInfo").textContent="Modo ativo: só esta página (reserva, sem cliques).";return null;}
+}
+async function clonarNoMotor(robo,tarefa){
+ const base=S.config.motor.replace(/\/$/,"");
+ const r=await fetch(base+"/clonar",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({url:robo.url,nome:robo.nome,modo:robo.modo,maxPaginas:robo.alcance==="pagina"?1:robo.maxPaginas,maxCliques:robo.maxCliques,video:!!robo.video,treino:robo.campos||[]})});
+ if(!r.ok)throw new Error("K-MOTOR respondeu "+r.status);
+ const {job}=await r.json();log("K-MOTOR executando, tarefa "+job);
+ return await new Promise((resolve,reject)=>{
+  const es=new EventSource(base+"/eventos?job="+encodeURIComponent(job));
+  es.onmessage=ev=>{const d=JSON.parse(ev.data);
+   if(d.tipo==="log"){log(d.msg);$("motorLog").textContent+="\n"+d.msg;$("motorLog").scrollTop=1e9;}
+   if(d.tipo==="progresso"){$("prog").value=d.valor;tarefa.progresso=d.valor;salvar();}
+   if(d.tipo==="fim"){es.close();
+    $("motorDownload").innerHTML=`<a class="btn" style="text-decoration:none;text-align:center" href="${base}/resultado?job=${encodeURIComponent(job)}">⬇ Baixar ZIP do clone (com capturas K-PRINT)</a>`;
+    S.clones.unshift({id:id(),nome:robo.nome+" (K-MOTOR)",url:robo.url,html:"",paginas:d.paginas||[],motorJob:job,criado:new Date().toISOString()});
+    if(d.dados)S.dados=d.dados;robo.ultimaExecucao=new Date().toISOString();salvar();resolve(d);}
+   if(d.tipo==="erro"){es.close();reject(new Error(d.msg));}
+  };
+  es.onerror=()=>{es.close();reject(new Error("conexão de tempo real com o K-MOTOR caiu"));};
  });
- Promise.all(tarefas).then(function(){
-  document.getElementById('listaArquivos').innerHTML='<div class="card"><h3>'+itens.length+' arquivos analisados</h3>'
-   +itens.slice(0,80).map(function(i){return '<p>'+esc(i.nome)+(i.texto?' — '+i.texto.length+' caracteres':'')+(i.erro?' — '+esc(i.erro):'')+'</p>';}).join('')+'</div>';
-  var textos=itens.filter(function(i){return i.texto;}).map(function(i){
-   return i.nome+': '+i.texto.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,400);});
-  var logica='Projeto com '+itens.length+' arquivos ('+itens.filter(function(i){return i.texto;}).length+' de código/texto lidos). Estrutura recriada em seções por arquivo.';
-  mostrar('Projeto recriado pelo K-LONE','<p>'+esc(logica)+'</p>',
-   gerarClone('Projeto recriado pelo K-LONE',textos,[],[],'arquivos enviados',logica));
- });
 }
-function clonarCodigo(){
- var codigo=document.getElementById('codigo').value;
- if(!codigo.trim()){status('Cole o código primeiro.');return;}
- var doc=new DOMParser().parseFromString(codigo,'text/html');
- var titulo=doc.title||'Clone K-LONE';
- var textos=[].map.call(doc.querySelectorAll('h1,h2,h3,p,li'),function(e){return e.textContent.trim();}).filter(function(t){return t.length>25;});
- var links=[].map.call(doc.querySelectorAll('a[href]'),function(a){return{texto:a.textContent.trim(),url:a.getAttribute('href')};});
- var imagens=[].map.call(doc.querySelectorAll('img[src]'),function(i){return i.getAttribute('src');});
- registrar('Clonar código colado',titulo);
- mostrar(titulo,'<p><b>Título:</b> '+esc(titulo)+'</p><p><b>Textos:</b> '+textos.length+' · <b>Links:</b> '+links.length+' · <b>Imagens:</b> '+imagens.length+'</p>',
-  gerarClone(titulo,textos,links,imagens,'código colado','Estrutura HTML analisada e recriada personalizada.'));
+async function executarRobo(robo){
+ const tarefa=novaTarefa("Clonar: "+robo.nome);$("prog").value=0;log("— Robô "+robo.nome+" ("+robo.modo+") —");
+ try{
+  if(robo.modo==="navegador")await clonarNoNavegador(robo,tarefa);
+  else{
+   const saude=await testarMotor();
+   if(saude)await clonarNoMotor(robo,tarefa);
+   else if(robo.modo==="auto"){log("K-MOTOR desligado: usando reserva desta página (sem cliques).");await clonarNoNavegador(robo,tarefa);}
+   else throw new Error("K-MOTOR desligado — ligue no PC ou troque o modo pra Automático/reserva.");
+  }
+  fimTarefa(tarefa,true,"concluído");toast("Clone pronto ✔");ir("clones");
+ }catch(e){log("Erro: "+e.message);fimTarefa(tarefa,false,e.message);toast("Erro: "+e.message);}
 }
-function clonarIdeia(){
- var ideia=document.getElementById('ideia').value.trim();
- if(!ideia){status('Descreva a ideia primeiro.');return;}
- var titulo=ideia.split('\n')[0].slice(0,60);registrar('Recriar ideia',titulo);
- mostrar(titulo,'<p>Ideia analisada e recriada do jeito KORVIL, em preto, branco e prata.</p>',
-  gerarClone(titulo,[ideia,'Estrutura, telas e funcionamento criados pelo K-LONE a partir da sua descrição.'],[],[],'descrição',''));
+function validarUrl(u){try{const x=new URL(u);if(!/^https?:$/.test(x.protocol))throw 0;return x.href;}catch(e){toast("Cole um link válido começando com https://");return null;}}
+function clonarRapido(){const url=validarUrl($("urlRapida").value.trim());if(!url)return;
+ const robo={id:id(),nome:new URL(url).hostname,url,alcance:"site",maxPaginas:12,maxCliques:25,modo:$("modoRapido").value,campos:[],criado:new Date().toISOString()};
+ S.robos.unshift(robo);salvar();ir("novo");executarRobo(robo);}
+function criarRoboEClonar(){const url=validarUrl($("novoUrl").value.trim());if(!url)return;
+ const robo={id:id(),nome:$("novoNome").value.trim()||new URL(url).hostname,url,alcance:$("novoAlcance").value,
+  maxPaginas:+$("novoMax").value||12,maxCliques:+$("novoCliques").value||0,modo:$("novoModo").value,video:$("novoVideo").checked,campos:[],criado:new Date().toISOString()};
+ S.robos.unshift(robo);salvar();executarRobo(robo);}
+
+/* ---------- código colado / arquivos / ZIP ---------- */
+function cloneDoCodigo(){const cod=$("colarCodigo").value.trim();if(!cod)return toast("Cole o código primeiro.");
+ const html=/<html/i.test(cod)?cod:`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Clone K-LONE</title></head><body>${cod}</body></html>`;
+ S.clones.unshift({id:id(),nome:"Clone de código colado",url:"",html,paginas:[],criado:new Date().toISOString()});salvar();toast("Clone criado ✔");ir("clones");}
+async function lerZip(file){
+ const buf=new Uint8Array(await file.arrayBuffer()),dv=new DataView(buf.buffer);
+ let eocd=-1;for(let i=buf.length-22;i>=0;i--){if(dv.getUint32(i,true)===0x06054b50){eocd=i;break;}}
+ if(eocd<0)throw new Error("ZIP não reconhecido");
+ const total=dv.getUint16(eocd+10,true);let off=dv.getUint32(eocd+16,true);const saidas=[];
+ for(let n=0;n<total;n++){
+  const metodo=dv.getUint16(off+10,true),tamComp=dv.getUint32(off+20,true);
+  const tamNome=dv.getUint16(off+28,true),tamExtra=dv.getUint16(off+30,true),tamComent=dv.getUint16(off+32,true);
+  const nome=new TextDecoder().decode(buf.slice(off+46,off+46+tamNome));
+  const local=dv.getUint32(off+42,true);
+  const ini=local+30+dv.getUint16(local+26,true)+dv.getUint16(local+28,true);
+  const dados=buf.slice(ini,ini+tamComp);
+  if(/\.(html?|txt|json|csv|md)$/i.test(nome)){
+   let texto="";
+   if(metodo===0)texto=new TextDecoder().decode(dados);
+   else if(metodo===8&&window.DecompressionStream){
+    const ds=new DecompressionStream("deflate-raw");
+    texto=await new Response(new Blob([dados]).stream().pipeThrough(ds)).text();
+   }
+   if(texto)saidas.push({nome,texto});
+  }
+  off+=46+tamNome+tamExtra+tamComent;
+ }
+ return saidas;
 }
-/* CÂMERA — sistema K-O.R */
-function abrirCamera(){
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){status('Câmera não disponível neste navegador.');return;}
- navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
-  document.getElementById('video').srcObject=stream;status('Câmera do K-O.R aberta. Capture quando quiser.');registrar('Câmera K-O.R aberta');
- }).catch(function(){status('Permissão de câmera negada ou câmera ocupada.');});
+$("arquivos").addEventListener("change",async e=>{
+ for(const f of e.target.files){
+  try{
+   if(/\.zip$/i.test(f.name)){const partes=await lerZip(f);
+    const principal=partes.find(p=>/index\.html?$/i.test(p.nome))||partes.find(p=>/\.html?$/i.test(p.nome));
+    if(!principal)throw new Error("ZIP sem HTML dentro");
+    S.clones.unshift({id:id(),nome:f.name.replace(/\.zip$/i,""),url:"",html:principal.texto,paginas:partes.map(p=>p.nome),criado:new Date().toISOString()});
+    log("ZIP aberto: "+partes.length+" arquivo(s) de texto.");}
+   else{const texto=await f.text();
+    S.clones.unshift({id:id(),nome:f.name,url:"",html:/<html/i.test(texto)?texto:`<pre>${esc(texto)}</pre>`,paginas:[f.name],criado:new Date().toISOString()});}
+  }catch(err){toast(f.name+": "+err.message);}
+ }
+ salvar();ir("clones");
+});
+
+/* ---------- treinar clicando ---------- */
+let treinoAtual=null;
+async function carregarTreino(){const url=validarUrl($("treinoUrl").value.trim());if(!url)return;
+ $("treinoPreview").innerHTML="<p>Carregando…</p>";
+ try{treinoAtual=extrair(await lerPagina(url),url);
+  const els=[...treinoAtual.titulos.map(t=>({t,tipo:"texto"})),...treinoAtual.textos.slice(0,30).map(t=>({t,tipo:"texto"})),
+   ...treinoAtual.links.slice(0,40).map(l=>({t:l.texto+" → "+l.href,tipo:"link"}))];
+  $("treinoPreview").innerHTML=els.map((e,i)=>`<div class="treino-el" onclick="treinarEl(${i},this)" data-t="${esc(e.t)}">${esc(e.t.slice(0,180))}</div>`).join("")||"<p>Nada extraível — use o motor completo.</p>";
+ }catch(e){$("treinoPreview").innerHTML="<p>Erro: "+esc(e.message)+"</p>";}}
+function treinarEl(i,el){el.classList.add("sel");
+ const campo=$("treinoCampo").value.trim()||("campo"+(S.treino.length+1));
+ S.treino.push({campo,tipo:$("treinoTipo").value,texto:el.dataset.t});salvar();renderTreino();toast("Passo treinado: "+campo);}
+function renderTreino(){$("treinoPassos").innerHTML=S.treino.map((p,i)=>`<div class="item"><b>${esc(p.campo)}</b> <span class="tag">${esc(p.tipo)}</span><small>${esc(p.texto.slice(0,160))}</small><button class="btn sec" onclick="S.treino.splice(${i},1);salvar();renderTreino()">Remover passo</button></div>`).join("")||"<p>Nenhum passo ainda.</p>";}
+function salvarRoboTreinado(){const url=validarUrl($("treinoUrl").value.trim());if(!url)return;
+ if(!S.treino.length)return toast("Clique em pelo menos um item pra treinar.");
+ const robo={id:id(),nome:$("treinoNome").value.trim()||"Robô treinado",url,alcance:"pagina",maxPaginas:1,maxCliques:25,modo:"auto",campos:[...S.treino],criado:new Date().toISOString()};
+ S.robos.unshift(robo);S.treino=[];salvar();toast("Robô treinado salvo ✔");ir("robos");}
+
+/* ---------- dados ---------- */
+function renderDados(){const d=S.dados;
+ $("tabelaDados").innerHTML="<tr>"+d.colunas.map(c=>`<th>${esc(c)}</th>`).join("")+"</tr>"+
+  d.linhas.map((l,i)=>"<tr>"+d.colunas.map((_,j)=>`<td contenteditable onblur="S.dados.linhas[${i}][${j}]=this.innerText;salvar()">${esc(l[j]??"")}</td>`).join("")+"</tr>").join("")
+  ||"<tr><td>Sem dados ainda — execute um robô.</td></tr>";}
+function addLinha(){S.dados.linhas.push(S.dados.colunas.map(()=>""));salvar();renderDados();}
+function baixar(nome,conteudo,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([conteudo],{type:tipo||"text/plain"}));a.download=nome;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+function exportarDados(fmt){if(fmt==="csv"){
+  const csv=[S.dados.colunas,...S.dados.linhas].map(l=>l.map(c=>'"'+String(c??"").replace(/"/g,'""')+'"').join(";")).join("\n");
+  baixar("dados-klone.csv","\ufeff"+csv,"text/csv");}else baixar("dados-klone.json",JSON.stringify(S.dados,null,2),"application/json");}
+async function copiarTexto(t){try{await navigator.clipboard.writeText(t);toast("Copiado ✔");}catch(e){toast("Não deu pra copiar — use Baixar.");}}
+function copiarDados(){copiarTexto(JSON.stringify(S.dados,null,2));}
+
+/* ---------- robôs prontos ---------- */
+const PRONTOS=[["💰 Preços de loja","nome, preço e link dos produtos"],["📰 Notícias","títulos e links das matérias"],["💼 Vagas","cargo, empresa e link"],["🏠 Imóveis","título, preço e bairro"],["🛒 Produtos","catálogo completo da página"],["⭐ Avaliações","nota e comentários"],["📞 Contatos","nomes, telefones e e-mails visíveis"],["🖼 Galeria","todas as imagens da página"]];
+$("gradeProntos").innerHTML=PRONTOS.map((p,i)=>`<div class="card"><h2>${p[0]}</h2><p>${p[1]}</p><button class="btn" style="margin-top:10px" onclick="usarPronto(${i})">Criar este robô</button></div>`).join("");
+function usarPronto(i){const url=$("prontoUrl").value.trim();
+ const robo={id:id(),nome:PRONTOS[i][0].replace(/^\S+\s/,""),url,alcance:"site",maxPaginas:12,maxCliques:25,modo:"auto",tipo:PRONTOS[i][1],campos:[],criado:new Date().toISOString()};
+ S.robos.unshift(robo);salvar();toast("Robô criado ✔");
+ if(url&&validarUrl(url))executarRobo(robo);else ir("robos");}
+
+/* ---------- monitoramento ---------- */
+function addMonitor(){const url=validarUrl($("monUrl").value.trim());if(!url)return;
+ S.monitores.unshift({id:id(),url,intervalo:+$("monMin").value||30,hash:"",ultima:"",mudancas:0});salvar();render();conferirMonitor(S.monitores[0]);}
+async function conferirMonitor(m){try{const md=await lerPagina(m.url);const h=hashTxt(md);
+ if(m.hash&&m.hash!==h){m.mudancas++;toast("👁 Mudou: "+m.url);
+  if(window.Notification&&Notification.permission==="granted")new Notification("K-LONE: página mudou",{body:m.url});}
+ m.hash=h;m.ultima=new Date().toLocaleString("pt-BR");salvar();render();}catch(e){toast("Monitor: "+e.message);}}
+setInterval(()=>{for(const m of S.monitores){/* confere a cada minuto se venceu o intervalo */
+ if(!m._prox||Date.now()>m._prox){m._prox=Date.now()+m.intervalo*60000;if(m.hash)conferirMonitor(m);}}},60000);
+if(window.Notification&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});
+
+/* ---------- K-PRINT ---------- */
+$("capArquivo").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();r.onload=()=>{S.capturas.unshift({id:id(),nome:f.name,tipo:f.type.startsWith("video")?"vídeo":"print",
+  dataUrl:f.size<900000?r.result:"",cloneId:$("capClone").value,criado:new Date().toISOString()});salvar();render();toast("Captura guardada ✔");};
+ r.readAsDataURL(f);});
+function capturarPreview(){const c=S.clones.find(x=>x.id===$("capClone").value)||S.clones[0];
+ const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;const g=cv.getContext("2d");
+ const gr=g.createLinearGradient(0,0,1080,1350);gr.addColorStop(0,"#141414");gr.addColorStop(1,"#050505");
+ g.fillStyle=gr;g.fillRect(0,0,1080,1350);g.fillStyle="#e8e8e8";g.font="bold 54px system-ui";
+ g.fillText("K-PRINT · K-LONE",60,110);g.fillStyle="#fff";g.font="bold 44px system-ui";
+ g.fillText((c?c.nome:"Sem clone ainda").slice(0,34),60,200);g.font="30px system-ui";g.fillStyle="#c0c0c0";
+ g.fillText(c?c.url.slice(0,52):"Execute um robô primeiro",60,260);
+ g.fillText(new Date().toLocaleString("pt-BR"),60,330);
+ S.capturas.unshift({id:id(),nome:"Prévia "+(c?c.nome:""),tipo:"print",dataUrl:cv.toDataURL("image/png"),cloneId:c?c.id:"",criado:new Date().toISOString()});
+ salvar();render();toast("Captura K-PRINT guardada ✔");}
+
+/* ---------- integrações / config ---------- */
+function salvarWebhook(){S.config.webhook=$("webhook").value.trim();salvar();toast("Webhook salvo no aparelho ✔");}
+async function enviarWebhook(){const u=$("webhook").value.trim()||S.config.webhook;
+ if(!u)return toast("Cole o webhook primeiro.");
+ try{const r=await fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({origem:"K-LONE",dados:S.dados,clones:S.clones.map(c=>({nome:c.nome,url:c.url}))})});
+  toast(r.ok?"Dados enviados ✔":"Webhook respondeu "+r.status);}catch(e){toast("Falhou: "+e.message);}}
+function salvarConfig(){S.config.motor=$("motorUrl").value.trim()||"http://localhost:4317";salvar();toast("Salvo ✔");testarMotor();}
+
+/* ---------- baixar / copiar / instalar ---------- */
+function codigoCompleto(){const copia=document.documentElement.cloneNode(true);
+ copia.querySelectorAll("input,textarea").forEach(el=>{el.removeAttribute("value");if(el.tagName==="TEXTAREA")el.textContent="";});
+ const fr=copia.querySelector("#frameKprint");if(fr)fr.removeAttribute("src");
+ return "<!DOCTYPE html>\n"+copia.outerHTML;}
+$("btnBaixar").onclick=()=>baixar("k-lone.html",codigoCompleto(),"text/html");
+$("btnCopiar").onclick=()=>copiarTexto(codigoCompleto());
+let promptInstalar=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptInstalar=e;});
+$("btnInstalar").onclick=async()=>{if(promptInstalar){promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;}
+ else toast("Se o botão não abrir: menu do navegador → Instalar app / Adicionar à tela inicial.");};
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ---------- render ---------- */
+function itemRobo(r,i){return `<div class="item"><b>${esc(r.nome)}</b> <span class="tag">${esc(r.modo)}</span><small>${esc(r.url||"sem link ainda — edite executando com link no Novo robô")}</small>
+ <small>${r.campos&&r.campos.length?r.campos.length+" passo(s) treinado(s) · ":""}${r.ultimaExecucao?"última execução "+new Date(r.ultimaExecucao).toLocaleString("pt-BR"):"nunca executou"}</small>
+ <div class="row"><button class="btn" onclick="executarRobo(S.robos[${i}])">▶ Executar</button>
+ <button class="btn sec" onclick="ir('dados')">Ver dados</button></div></div>`;}
+function render(){
+ $("nRobos").textContent=S.robos.length;$("nClones").textContent=S.clones.length;
+ $("nTarefas").textContent=S.tarefas.length;$("nCapturas").textContent=S.capturas.length;
+ $("listaRobos").innerHTML=S.robos.map(itemRobo).join("")||"<p>Nenhum robô ainda. Crie em Novo robô ou Robôs prontos.</p>";
+ const tarefaHtml=t=>`<div class="item"><b>${esc(t.nome)}</b> <span class="tag ${t.status==="pronto"?"ok":t.status==="erro"?"err":"warn"}">${esc(t.status)}</span>
+  <small>${new Date(t.criado).toLocaleString("pt-BR")} · ${t.progresso}%</small><progress value="${t.progresso}" max="100"></progress></div>`;
+ $("listaTarefas").innerHTML=S.tarefas.map(tarefaHtml).join("")||"<p>Nenhuma tarefa ainda.</p>";
+ $("ultimasTarefas").innerHTML=S.tarefas.slice(0,4).map(tarefaHtml).join("")||"<p>Nenhuma ainda — clone um site acima.</p>";
+ $("listaMonitores").innerHTML=S.monitores.map((m,i)=>`<div class="item"><b>${esc(m.url)}</b><small>a cada ${m.intervalo} min · última conferência ${esc(m.ultima||"—")} · mudanças ${m.mudancas}</small>
+  <button class="btn sec" onclick="conferirMonitor(S.monitores[${i}])">Conferir agora</button></div>`).join("")||"<p>Nenhum monitoramento.</p>";
+ $("listaClones").innerHTML=S.clones.map((c,i)=>`<div class="item"><b>${esc(c.nome)}</b><small>${esc(c.url)} · ${c.paginas?c.paginas.length:0} página(s) · ${new Date(c.criado).toLocaleString("pt-BR")}</small>
+  <div class="row">${c.html?`<button class="btn" onclick="abrirClone(${i})">Abrir clone</button>
+  <button class="btn sec" onclick="baixar('clone-${i}.html',S.clones[${i}].html,'text/html')">Baixar HTML</button>
+  <button class="btn sec" onclick="copiarTexto(S.clones[${i}].html)">Copiar código</button>`:
+  `<span class="tag ok">ZIP no K-MOTOR — baixe em Config/K-MOTOR</span>`}
+  <button class="btn sec" onclick="baixar('clone-${i}.json',JSON.stringify(S.clones[${i}],null,2),'application/json')">Baixar JSON</button></div></div>`).join("")||"<p>Nenhum clone ainda.</p>";
+ $("capClone").innerHTML=S.clones.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join("")||"<option value=''>Sem clone</option>";
+ $("listaCapturas").innerHTML=S.capturas.map(c=>`<div class="item"><b>${esc(c.nome)}</b> <span class="tag">${esc(c.tipo)}</span><small>${new Date(c.criado).toLocaleString("pt-BR")}</small>
+  ${c.dataUrl&&c.tipo==="print"?`<img class="thumb" src="${c.dataUrl}" alt="">`:""}
+  ${c.dataUrl&&c.tipo==="vídeo"?`<video class="thumb" src="${c.dataUrl}" controls></video>`:""}</div>`).join("")||"<p>Nenhuma captura ainda.</p>";
+ renderDados();renderTreino();
 }
-function capturarFoto(){
- var v=document.getElementById('video'),c=document.getElementById('foto');
- if(!v.videoWidth){status('Abra a câmera primeiro.');return;}
- c.width=v.videoWidth;c.height=v.videoHeight;c.classList.remove('oculto');
- var ctx=c.getContext('2d');ctx.drawImage(v,0,0);
- var d=ctx.getImageData(0,0,c.width,c.height).data,soma=0,contagem={},n=0;
- for(var i=0;i<d.length;i+=40){soma+=(d[i]+d[i+1]+d[i+2])/3;n++;
-  var chave=Math.round(d[i]/32)*32+','+Math.round(d[i+1]/32)*32+','+Math.round(d[i+2]/32)*32;
-  contagem[chave]=(contagem[chave]||0)+1;}
- var brilho=Math.round(soma/n);
- paletaFoto=Object.keys(contagem).sort(function(a,b){return contagem[b]-contagem[a];}).slice(0,3)
-  .map(function(k){var p=k.split(',');return '#'+p.map(function(x){return ('0'+Number(x).toString(16)).slice(-2);}).join('');});
- aprender('paletaFoto',paletaFoto);registrar('Foto analisada pelo K-O.R','brilho '+brilho);
- document.getElementById('analiseFoto').innerHTML='<div class="card"><h3>Análise do K-O.R</h3>'
-  +'<p>Brilho médio: '+brilho+' de 255 ('+(brilho>150?'claro':brilho>80?'médio':'escuro')+')</p>'
-  +'<p>Cores dominantes: '+paletaFoto.map(function(cor){return '<span style="display:inline-block;width:22px;height:22px;border-radius:6px;border:1px solid #888;background:'+cor+';vertical-align:middle"></span> '+cor;}).join(' ')+'</p>'
-  +'<p>Paleta salva e usada como referência no próximo clone.</p></div>';
- status('Foto analisada pelo K-O.R. Paleta salva pro próximo clone.');
-}
-/* INTERLIGAÇÃO */
-function mostrarIas(){
- document.getElementById('gradeIas').innerHTML=IAS.map(function(ia){
-  return '<div class="ia"><b>'+esc(ia.nome)+'</b><span>'+esc(ia.func)+'</span>'
-  +'<a href="'+ia.url+'"><button class="ghost">Abrir original</button></a> '
-  +'<button onclick="chamarIA(\''+esc(ia.nome)+'\')">Chamar comando</button></div>';}).join('');
-}
-function chamarIA(nome){registrar('Comando chamado',nome);bip(880);
- status('Comando registrado para '+nome+'. Ela guarda os códigos dela no repositório dela; o K-LONE só chama.');}
-function mostrarHistorico(){
- var m=memoria(),el=document.getElementById('historico');if(!el)return;
- el.innerHTML=m.historico.length?m.historico.slice(0,20).map(function(h){
-  return '<p>'+esc(h.quando)+' — <b>'+esc(h.acao)+'</b>'+(h.detalhe?' · '+esc(h.detalhe):'')+'</p>';}).join('')
-  :'<p>Nenhuma operação ainda.</p>';
-}
-function baixarHistorico(){baixarArquivo(JSON.stringify(memoria(),null,1),'memoria-k-lone.json');}
-function mostrarBiblioteca(){
- var bib=[];try{bib=JSON.parse(localStorage.getItem('k-lone-clones')||'[]');}catch(e){}
- document.getElementById('biblioteca').innerHTML=bib.length?bib.map(function(c,i){
-  return '<div class="card"><h3>'+esc(c.titulo)+'</h3><p>'+esc(c.quando||'')+'</p>'
-  +'<button onclick="abrirClone('+i+')">Abrir clone</button></div>';}).join('')
-  :'<div class="card"><p>Nenhum clone ainda. Clone algo e ele fica salvo aqui automaticamente.</p></div>';
-}
-function abrirClone(i){var bib=JSON.parse(localStorage.getItem('k-lone-clones')||'[]');cloneAtual=bib[i];
- document.getElementById('resultado').innerHTML='<div class="bar"><button onclick="baixarClone()">Baixar clone</button></div><iframe id="previa"></iframe>';
- document.getElementById('previa').srcdoc=cloneAtual.html;}
-function baixarArquivo(conteudo,nome){var a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([conteudo],{type:'text/html'}));a.download=nome;a.click();}
-function baixarClone(){if(cloneAtual)baixarArquivo(cloneAtual.html,'clone-k-lone.html');}
-function copiarClone(btn){if(cloneAtual)navigator.clipboard.writeText(cloneAtual.html).then(function(){btn.textContent='Código copiado';});}
-function baixarApp(){baixarArquivo('<!DOCTYPE html>\n'+document.documentElement.outerHTML,'k-lone.html');}
-function copiarApp(btn){navigator.clipboard.writeText('<!DOCTYPE html>\n'+document.documentElement.outerHTML).then(function(){btn.textContent='Código copiado';});}
-</script><!-- KORVIL formato app 2026-12-14: faixa compacta no topo, sem rolagem de pagina, centro menor -->
-<style>html,body{height:100dvh!important;max-height:100dvh;overflow:hidden!important}body{box-sizing:border-box;padding-top:30px!important}
-#korvil-faixa{position:fixed;top:0;left:0;right:0;height:30px;z-index:99999;display:flex;align-items:center;gap:10px;padding:0 10px;background:rgba(5,5,16,.94);color:#fff;font:12px system-ui,Arial;border-bottom:1px solid #e5e7eb}
-#korvil-faixa b{color:#e5e7eb;white-space:nowrap}#korvil-faixa a{color:#fff;text-decoration:none;white-space:nowrap}
-#korvil-faixa button{margin-left:auto;background:#e5e7eb;color:#000;border:0;border-radius:999px;padding:3px 10px;font:700 12px system-ui;cursor:pointer}
-@media(max-width:560px){#korvil-faixa{gap:7px;font-size:11px}#korvil-faixa .opcional{display:none}}</style>
-<nav id="korvil-faixa"><b>K-LONE</b><a href="evolucao/">Evolução</a><a href="sistema/">Sistema</a><a class="opcional" href="https://korvil-app.github.io/klone/">K-LONE</a><button id="korvil-instalar" type="button">Instalar app</button></nav>
-<script>(function(){var p=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();p=e;});
-document.getElementById('korvil-instalar').onclick=function(){if(p){p.prompt();}else{alert('Abra no Chrome e toque em Instalar app quando o navegador liberar.');}};
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}})();</script>
-<style>/* KORVIL largura cheia legivel 2026-12-14 */html,body{width:100%;height:100dvh;overflow:hidden}#korvil-faixa{height:36px!important;font-size:14px!important;padding:0 14px!important}body{padding-top:36px!important}main,.grid{width:100%;max-width:100%;box-sizing:border-box}body{font-size:16px;line-height:1.45}@media(max-width:640px){#korvil-faixa{font-size:13px!important;gap:8px!important}}</style><script src="https://korvil-app.github.io/konversa/vozes/vozes.js" data-ia="klone"></script>
-<!-- KORVIL: icone/menu IAs API dentro da pagina original (konector) -->
-<script>window.KORVIL_IA="klone";</script>
-<script src="https://korvil-app.github.io/kod/konector/cloudflare/k-command.js"></script>
-<script src="https://korvil-app.github.io/kod/konector/menu-ias-api.js"></script>
-</body></html>
+function abrirClone(i){const w=open("","_blank");w.document.write(S.clones[i].html);w.document.close();}
+$("motorUrl").value=S.config.motor;$("webhook").value=S.config.webhook||"";
+$("apiExemplo").value=`// K-MOTOR próprio — API local\nconst r = await fetch("${S.config.motor}/clonar", {\n  method: "POST", headers: {"Content-Type":"application/json"},\n  body: JSON.stringify({url:"https://exemplo.com", modo:"auto", maxPaginas:20, maxCliques:25})\n});\nconst {job} = await r.json();\nnew EventSource("${S.config.motor}/eventos?job="+job).onmessage = e => console.log(JSON.parse(e.data));\n// ZIP pronto: ${S.config.motor}/resultado?job=JOB`;
+render();ir((location.hash||"#inicio").slice(1) in Object.fromEntries(TELAS)?location.hash.slice(1):"inicio");
+testarMotor();
+</script>
+</body>
+</html>

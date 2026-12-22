@@ -1,0 +1,4 @@
+.local/
+clones/
+.env
+node_modules/

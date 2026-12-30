@@ -1,0 +1,12 @@
+{
+  "funcao": "comparar-original",
+  "categoria": "analisar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

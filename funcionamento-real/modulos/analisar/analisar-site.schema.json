@@ -1,0 +1,12 @@
+{
+  "funcao": "analisar-site",
+  "categoria": "analisar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "ia": "K-LONE",
+  "repo": "korvil-app/klone",
+  "funcao": "clonar e recriar personalizado",
+  "versao": "2026-12-30.1",
+  "ativacao": "automatica ao abrir",
+  "pecas": [
+    {
+      "nome": "Playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "licenca": "Apache-2.0",
+      "uso": "navegar PC"
+    },
+    {
+      "nome": "browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "licenca": "MIT",
+      "uso": "explorar"
+    },
+    {
+      "nome": "Magika",
+      "url": "https://github.com/google/magika",
+      "licenca": "Apache-2.0",
+      "uso": "identificar"
+    }
+  ],
+  "categorias": {
+    "clonar": [
+      "clonar-por-link",
+      "clonar-pagina",
+      "clonar-site-base",
+      "extrair-estrutura",
+      "extrair-textos"
+    ],
+    "recriar": [
+      "recriar-personalizado",
+      "trocar-cores-logo",
+      "adaptar-funcoes",
+      "gerar-versao-propria",
+      "exportar-clone"
+    ],
+    "analisar": [
+      "analisar-site",
+      "mapa-paginas",
+      "identificar-tecnologias",
+      "listar-funcoes",
+      "comparar-original"
+    ],
+    "seguranca": [
+      "so-conteudo-publico",
+      "sem-plagio",
+      "conferir-licenca-clone",
+      "nao-copiar-segredo",
+      "registro-origem"
+    ]
+  },
+  "regras": [
+    "um dono por funcao",
+    "sem apagar antigo",
+    "sem segredos",
+    "licenca respeitada",
+    "compactacao sem perda com hash",
+    "buscador confere licenca antes"
+  ]
+}

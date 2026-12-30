@@ -1,0 +1,12 @@
+{
+  "funcao": "clonar-site-base",
+  "categoria": "clonar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

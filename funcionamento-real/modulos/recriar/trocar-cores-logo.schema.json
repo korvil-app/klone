@@ -1,0 +1,12 @@
+{
+  "funcao": "trocar-cores-logo",
+  "categoria": "recriar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

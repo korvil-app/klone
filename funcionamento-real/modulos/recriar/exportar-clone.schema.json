@@ -1,0 +1,12 @@
+{
+  "funcao": "exportar-clone",
+  "categoria": "recriar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

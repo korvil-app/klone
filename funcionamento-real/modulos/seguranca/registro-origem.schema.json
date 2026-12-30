@@ -1,0 +1,12 @@
+{
+  "funcao": "registro-origem",
+  "categoria": "seguranca",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

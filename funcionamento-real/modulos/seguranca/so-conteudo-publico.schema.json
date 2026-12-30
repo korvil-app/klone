@@ -1,0 +1,12 @@
+{
+  "funcao": "so-conteudo-publico",
+  "categoria": "seguranca",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

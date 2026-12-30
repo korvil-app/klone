@@ -1,0 +1,12 @@
+{
+  "funcao": "extrair-estrutura",
+  "categoria": "clonar",
+  "dona": "K-LONE",
+  "entrada": {
+    "type": "string"
+  },
+  "saida": {
+    "ok": "boolean",
+    "resultado": "string"
+  }
+}

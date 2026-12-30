@@ -1,0 +1,1505 @@
+{
+  "versao": "2026-12-30.1",
+  "geradoEm": "2026-12-30T18:17:04.579616+00:00",
+  "sequencia": [
+    "alfa guarda e lembra",
+    "kai entende, decide e comanda",
+    "kbd monta logica e codigo",
+    "kor ve camera, tela e imagem",
+    "konversa fala, ouve e traduz",
+    "forja constroi e instala",
+    "omega executa e conclui",
+    "ktp treina todas",
+    "alfa aprende e atualiza os pesos"
+  ],
+  "mentalidade": [
+    "um dono por funcao, sem duplicar funcao, todas funcionando ao mesmo tempo combinadas",
+    "nunca apagar nem substituir versoes antigas; versao nova entra como arquivo novo",
+    "baixar arquivo completo e copiar codigo completo sempre visiveis, nunca travado",
+    "auto-save de tudo, sem botao de salvar",
+    "chaves e tokens so no cofre do aparelho, nunca em codigo, repo, download ou copia",
+    "nao mudar nada que KORVIL nao mandou mudar",
+    "so chamar de real o que foi testado; teste no aparelho dele e a prova",
+    "aprender com cada uso, ideia nova e correcao, atualizando indice, treino e pesos",
+    "nomes falados sem ponto nem traco: Kai, KBD, KOR, Sok, Kod"
+  ],
+  "repos": {
+    "alfa": {
+      "ia": "ALFA",
+      "funcao": "cerebro, memoria, fonte, backup e laboratorio",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "laboratorio/renderizador.html",
+        "prompt-master/",
+        "cerebro/",
+        "funcionamento-real/"
+      ]
+    },
+    "kai": {
+      "ia": "K-A.I",
+      "funcao": "pensamento, ideias e prompts, zero voz",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "prompt-master/index.html",
+        "funcionamento-real/"
+      ]
+    },
+    "kbd": {
+      "ia": "K-B.D",
+      "funcao": "logica, dados e codigo em todas as linguagens, incluindo K-O.D",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/logica/",
+        "funcionamento-real/"
+      ]
+    },
+    "kor": {
+      "ia": "K-O.R",
+      "funcao": "cameras, imagens, visual e construcao",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "konversa": {
+      "ia": "K-ONVERSA",
+      "funcao": "toda voz, conversa, mensagens e pronuncia",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "index.html (dicionario de pronuncia)",
+        "funcionamento-real/"
+      ]
+    },
+    "keditor": {
+      "ia": "K-EDITOR",
+      "funcao": "imagem e video",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sok": {
+      "ia": "S.O.K",
+      "funcao": "sistema operacional, controla tudo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "forja": {
+      "ia": "FORJA",
+      "funcao": "gera, cria, constroi e instala",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "k-onvertor/",
+        "funcionamento-real/"
+      ]
+    },
+    "omega": {
+      "ia": "OMEGA",
+      "funcao": "executa e conclui",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "sistemak": {
+      "ia": "SISTEMA K",
+      "funcao": "documentos e servicos",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "ktp": {
+      "ia": "K-TP",
+      "funcao": "treinamento personalizado e treina as IAs",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "versoes/interna/treinamento/",
+        "funcionamento-real/"
+      ]
+    },
+    "kafortunado": {
+      "ia": "K-AFORTUNADO",
+      "funcao": "financas e empreendedorismo",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kalma": {
+      "ia": "K-ALMA",
+      "funcao": "saude e beleza",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kloja": {
+      "ia": "K.L",
+      "funcao": "so vende, a loja",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "komfome": {
+      "ia": "K-OMFOME",
+      "funcao": "so comida",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "klone": {
+      "ia": "K-LONE",
+      "funcao": "clona e recria personalizado, sem plagio",
+      "arquivos": 103,
+      "bytes": 97184,
+      "pastas": {
+        "funcionamento-real": 103
+      },
+      "criacoes": [
+        "funcionamento-real/"
+      ]
+    },
+    "kod": {
+      "ia": "K-O.D",
+      "funcao": "linguagem propria KORVIL",
+      "arquivos": 0,
+      "bytes": 0,
+      "pastas": {},
+      "criacoes": [
+        "linguagem/",
+        "funcionamento-real/"
+      ]
+    }
+  },
+  "arquivos": [
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/README.md",
+      "tamanho": 298,
+      "sha": "510c993c2d35a64b58ca1e71b245cce93ea96d14",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/buscador-importador.js",
+      "tamanho": 257,
+      "sha": "0169471112a46ae307de2b6872c95c5f731ffce4",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/buscador-importador.py",
+      "tamanho": 798,
+      "sha": "0e2825a292262753a715ef9a8c0c7296f920a231",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/compactacao.js",
+      "tamanho": 237,
+      "sha": "26e9c058fb61a097287f6cc7376ad23758b883bd",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/corretor-identificador.js",
+      "tamanho": 309,
+      "sha": "3455f69b1eda437fc5993fc07e3b5ea066878988",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/index.html",
+      "tamanho": 3715,
+      "sha": "697ea7a9f172eed69fed7cafdf404f9284489ca5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/konector.js",
+      "tamanho": 202,
+      "sha": "2249096f390612177768436ef232f2799377dc6d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/manifesto.json",
+      "tamanho": 1457,
+      "sha": "13de6bff4257678eaca24a365f596833fec01414",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/nucleo.js",
+      "tamanho": 2493,
+      "sha": "062922e2975e8f71d764b2da73f7327e1cab81f6",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-pagina.js",
+      "tamanho": 632,
+      "sha": "34e07310bb4c411cb67e857d69d9553717ae4b6b",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-pagina.py",
+      "tamanho": 394,
+      "sha": "1de2e236d236865b1b6f3f3eea328d428da96f1a",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-pagina.schema.json",
+      "tamanho": 182,
+      "sha": "925b4668af8d5a8985edf702488ad232f89d2458",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-por-link.js",
+      "tamanho": 642,
+      "sha": "961190e9f67ff2acafbe898105c14f351a2601d2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-por-link.py",
+      "tamanho": 400,
+      "sha": "e9b2321e7141caaac59dff33d7ff5833b4631eb8",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-por-link.schema.json",
+      "tamanho": 184,
+      "sha": "ce08c1bfe573443483d88b77dc7036f3b6603061",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-site-base.js",
+      "tamanho": 647,
+      "sha": "0b3739694a2ea6e4f052400a25a75af554e236b2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-site-base.py",
+      "tamanho": 403,
+      "sha": "da6ee205503ef3651efc1dda215a0f3ef64a27c2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/clonar-site-base.schema.json",
+      "tamanho": 185,
+      "sha": "cd3d6c5f6543b507f43449b72f11a05e8ab9a06e",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-estrutura.js",
+      "tamanho": 652,
+      "sha": "38270ae24df710f224c8103359b22e16cff64fe8",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-estrutura.py",
+      "tamanho": 406,
+      "sha": "eb78726a1b840731e63ad151733a2de23e26d457",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-estrutura.schema.json",
+      "tamanho": 186,
+      "sha": "ddf5b561fdb4d3f9571d296ab6c14137a9814b65",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-textos.js",
+      "tamanho": 637,
+      "sha": "9a72e49ca551eba254aec0a6fb77ce6f06836bc4",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-textos.py",
+      "tamanho": 397,
+      "sha": "6f57a582ac3d5cea2ba731221cb8603c5e298f12",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/clonar/extrair-textos.schema.json",
+      "tamanho": 183,
+      "sha": "7039442aea45e97d6fecfaf38e94652e214f22af",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/adaptar-funcoes.js",
+      "tamanho": 646,
+      "sha": "a41996fc340e1c3650a1fd0cc93efa03ae9a1d48",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/adaptar-funcoes.py",
+      "tamanho": 402,
+      "sha": "223715245d0baf1ec7748fba32aa53bc83174e61",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/adaptar-funcoes.schema.json",
+      "tamanho": 185,
+      "sha": "71ce0f0832c0d419ba849bddecf6426c9ea017c5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/exportar-clone.js",
+      "tamanho": 641,
+      "sha": "9dda4062e9e410fd95c262a70b828ea3e91e1821",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/exportar-clone.py",
+      "tamanho": 399,
+      "sha": "55e88368c818df654a95538fe38417c38a00667c",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/exportar-clone.schema.json",
+      "tamanho": 184,
+      "sha": "3ee9d3edc832e5fd6a0e97b50391d586b20b3066",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/gerar-versao-propria.js",
+      "tamanho": 671,
+      "sha": "282d8cf3afb7515c0efa141cf6c77f28b7c005ac",
+      "dona": "kor",
+      "combinadas": [
+        "forja",
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/gerar-versao-propria.py",
+      "tamanho": 417,
+      "sha": "e6e8ef968f4654f598173d8395d9c3b1cd5d86b9",
+      "dona": "kor",
+      "combinadas": [
+        "forja",
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/gerar-versao-propria.schema.json",
+      "tamanho": 190,
+      "sha": "293e7b7d86966ea2f46185060eebb9bcdf10b7e4",
+      "dona": "kor",
+      "combinadas": [
+        "forja",
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/recriar-personalizado.js",
+      "tamanho": 676,
+      "sha": "8a85a228b3559ca618d677f0a89f8097b916ec32",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/recriar-personalizado.py",
+      "tamanho": 420,
+      "sha": "8416118a2dd173abac3075860ce405d13d3184b6",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/recriar-personalizado.schema.json",
+      "tamanho": 191,
+      "sha": "dbc8b7830394bc231a33e327bc1ae143bb22f770",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/trocar-cores-logo.js",
+      "tamanho": 656,
+      "sha": "31e50a32f4722619bff5d892fa35c5da7b7f55ba",
+      "dona": "keditor",
+      "combinadas": [
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/trocar-cores-logo.py",
+      "tamanho": 408,
+      "sha": "d7f7ade427c299c56976a8f71b19c806bcf92368",
+      "dona": "keditor",
+      "combinadas": [
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/recriar/trocar-cores-logo.schema.json",
+      "tamanho": 187,
+      "sha": "4e1eba04fada2410ca3e002e233885d21faaed70",
+      "dona": "keditor",
+      "combinadas": [
+        "klone"
+      ],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/analisar-site.js",
+      "tamanho": 640,
+      "sha": "6e6edd149dc062e60b6ec3b22f663ff21a5dc88d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/analisar-site.py",
+      "tamanho": 398,
+      "sha": "366eb1cb5964e3604fd8e4d50737b995d0f61c04",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/analisar-site.schema.json",
+      "tamanho": 184,
+      "sha": "27cc2f159d273789e6691f6055529f5f106b7ee1",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/comparar-original.js",
+      "tamanho": 660,
+      "sha": "9b374d77dcddc13c968e6db5fc5049ce45caf26b",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/comparar-original.py",
+      "tamanho": 410,
+      "sha": "72027782a26f7bfdbab0099e4eb4f9ae0c61d3ca",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/comparar-original.schema.json",
+      "tamanho": 188,
+      "sha": "3e1bbac4a4238b08063d12192f7f8fd61f2fa47e",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/identificar-tecnologias.js",
+      "tamanho": 690,
+      "sha": "6ac5110c428ba54eac9ea8f64b2ff4cd6b0888c0",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/identificar-tecnologias.py",
+      "tamanho": 428,
+      "sha": "f69531d2547fb0edbfd6a8407625a34a2e37291d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/identificar-tecnologias.schema.json",
+      "tamanho": 194,
+      "sha": "514b1b14ae863d79a0c8f13edfbde7e3bf35d215",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/listar-funcoes.js",
+      "tamanho": 645,
+      "sha": "dd75dd2d7151c717f3b2945c7ddf8a3eb12c9062",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/listar-funcoes.py",
+      "tamanho": 401,
+      "sha": "72364f9af68e71b25a4db893069fe6d99c0db331",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/listar-funcoes.schema.json",
+      "tamanho": 185,
+      "sha": "e54d58ced32bd9e9456d79eeb68765d2f8af048d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/mapa-paginas.js",
+      "tamanho": 635,
+      "sha": "82929417c72772b23bbb5b6f37a7aa0deddd60a0",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/mapa-paginas.py",
+      "tamanho": 395,
+      "sha": "48401f6ab51ca1b381a726ddd12549f9eefb75f3",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/analisar/mapa-paginas.schema.json",
+      "tamanho": 183,
+      "sha": "d58dad8fc4fbf7e494239623db25a249fbffcc23",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/conferir-licenca-clone.js",
+      "tamanho": 689,
+      "sha": "560b3ec76452071ad001ec68640d4fd0c710759b",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/conferir-licenca-clone.py",
+      "tamanho": 427,
+      "sha": "43bb3af176f01c1164b542608a32d0e219cb1136",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/conferir-licenca-clone.schema.json",
+      "tamanho": 194,
+      "sha": "a959a539d3d48bd0bd26e5bec7623a05a4e97563",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/nao-copiar-segredo.js",
+      "tamanho": 669,
+      "sha": "7406f3d93c9d7f9cfff6c186ed0c28a3bf972594",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/nao-copiar-segredo.py",
+      "tamanho": 415,
+      "sha": "62fe9c21fdb460e5bc9e3d32c37597d8f674ef27",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/nao-copiar-segredo.schema.json",
+      "tamanho": 190,
+      "sha": "d6dc77d12426308c7ab29eba1a4a84f633a25d7d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-origem.js",
+      "tamanho": 654,
+      "sha": "01055cb393252e0ca4fa4e76ca501a95071ff020",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-origem.py",
+      "tamanho": 406,
+      "sha": "e0dd984929298bc9d99fe33119c047304a170309",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/registro-origem.schema.json",
+      "tamanho": 187,
+      "sha": "2fe8180ac05844f2180b6a25f23077348dd8072a",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/sem-plagio.js",
+      "tamanho": 629,
+      "sha": "0ce9752035309437dbcd32d051585605a01b97d2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/sem-plagio.py",
+      "tamanho": 391,
+      "sha": "0c4f6e59ab232c0530111d7950b187656ca4163b",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/sem-plagio.schema.json",
+      "tamanho": 182,
+      "sha": "caba1b74253e20c2dba968d78fe3bf9b563945db",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/so-conteudo-publico.js",
+      "tamanho": 674,
+      "sha": "26be5b7c4d2098449435902ceae0e0ece16a8e7c",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/so-conteudo-publico.py",
+      "tamanho": 418,
+      "sha": "97a57108d1c1384d8a714ee071ef14c3f03c8341",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/modulos/seguranca/so-conteudo-publico.schema.json",
+      "tamanho": 191,
+      "sha": "ff63a484113ca127efb062a89507b3c99a18aff2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/analisar-analisar-site.md",
+      "tamanho": 161,
+      "sha": "4918009ec4616bb9bbea99e0fc9229b3bc4aa52c",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/analisar-comparar-original.md",
+      "tamanho": 169,
+      "sha": "de1c75bcef676a56c150b79e5ad01b8eafd48677",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/analisar-identificar-tecnologias.md",
+      "tamanho": 181,
+      "sha": "4f085f76a4bcaa2e9414f98709cef7b300ca92cf",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/analisar-listar-funcoes.md",
+      "tamanho": 163,
+      "sha": "ef80f9a04130137b590fec032479caf7a1b4cf03",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/analisar-mapa-paginas.md",
+      "tamanho": 159,
+      "sha": "be8c2457750ffb988ce3ebac21fd123b7b4f42ed",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/clonar-clonar-pagina.md",
+      "tamanho": 161,
+      "sha": "fb55615cb1ba891a49c5564c3ed0404e07a50ed0",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/clonar-clonar-por-link.md",
+      "tamanho": 165,
+      "sha": "76777297f7bb30eed2cb95374e4c2524073b360e",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/clonar-clonar-site-base.md",
+      "tamanho": 167,
+      "sha": "ec6fd947b9cba5f36bb8579ca79358619c8440b8",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/clonar-extrair-estrutura.md",
+      "tamanho": 169,
+      "sha": "f343f8c8d05f6976bdf0a76fb2bbb870cea0e3b7",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/clonar-extrair-textos.md",
+      "tamanho": 163,
+      "sha": "bd00bebc298aa337e417b26093be02e021284831",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/recriar-adaptar-funcoes.md",
+      "tamanho": 165,
+      "sha": "073f45431de7817b694a5a6a9d2765322c0204d5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/recriar-exportar-clone.md",
+      "tamanho": 163,
+      "sha": "aebf2ec0d779969323699178f39c6283526a1045",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/recriar-gerar-versao-propria.md",
+      "tamanho": 175,
+      "sha": "479e1dc12327fa16d6795fb699e1c7d0e6a00b25",
+      "dona": "kor",
+      "combinadas": [
+        "forja",
+        "klone"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/recriar-recriar-personalizado.md",
+      "tamanho": 177,
+      "sha": "61678be5a1a28740e84f1ea839abc5c67f9905ab",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/recriar-trocar-cores-logo.md",
+      "tamanho": 169,
+      "sha": "fe0107afb5f9472923866b3f52d5769d351f8e18",
+      "dona": "keditor",
+      "combinadas": [
+        "klone"
+      ],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/seguranca-conferir-licenca-clone.md",
+      "tamanho": 179,
+      "sha": "c3c85c4688cdf0a8df660ac1acc853a8025d178d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/seguranca-nao-copiar-segredo.md",
+      "tamanho": 171,
+      "sha": "16a91709e965beac602dfbe1fee8b0f5e23ab590",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/seguranca-registro-origem.md",
+      "tamanho": 165,
+      "sha": "30310c989f28e3ed28c0f2bd13f8b2ca656d0604",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/seguranca-sem-plagio.md",
+      "tamanho": 155,
+      "sha": "746ed317b77a903c9dbf9b87323722864983ac63",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/testes/seguranca-so-conteudo-publico.md",
+      "tamanho": 173,
+      "sha": "17033d242942c018e4764d7e171851d84940a4e1",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/README.md",
+      "tamanho": 834,
+      "sha": "eace70d09d0a4e81ef31ea6ccb84e25f717af377",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "documento",
+      "extensao": "md",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.js",
+      "tamanho": 1503,
+      "sha": "d8872329be8f417d48420ac08ae3e45d090de627",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/cerebro-aprendizado.py",
+      "tamanho": 934,
+      "sha": "f4020ad7a6a91c4adf7f46bde01719dbae5350ee",
+      "dona": "alfa",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.js",
+      "tamanho": 1212,
+      "sha": "51bb1e1e50281fc4ef37bde36dc9f1ce2ebd0386",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/identificador-intencao.py",
+      "tamanho": 1078,
+      "sha": "eab2cae7d43f0273fc9a8974208535e4c3b7a6d5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "py",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/index.html",
+      "tamanho": 12921,
+      "sha": "19913c2f0cd8f7ee14b6de03dcb0c8ee9cf20ba5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "pagina",
+      "extensao": "html",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/indice-criacoes.json",
+      "tamanho": 3618,
+      "sha": "a74e6c3bc06791ff8a68b6487985b00339db4db0",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/kod-konector-tempo-real.js",
+      "tamanho": 1843,
+      "sha": "8f178bf4f87b2cb549715c3bbb5a67d0396cf1ec",
+      "dona": "kod",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-aprendizado.json",
+      "tamanho": 4812,
+      "sha": "bbd40d44a17554b0750d0f2b554789f200366a97",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/manifesto-reconhecimento.json",
+      "tamanho": 2421,
+      "sha": "f988527d3bc8ad12a628e01426cb594d5cc9d3d2",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.js",
+      "tamanho": 12644,
+      "sha": "a9f4744eb582573d10bc2a08721143250e2aa631",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "js",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/mapa-geral.json",
+      "tamanho": 12624,
+      "sha": "e69e1073f0c986ab2a2fe1bac57d8b8e93312f6d",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/teste-reconhecimento.mjs",
+      "tamanho": 570,
+      "sha": "2d146d226b6619bd897ab5c36cddc15fe2fc9cc8",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "mjs",
+      "conteudoLido": false
+    },
+    {
+      "repo": "klone",
+      "caminho": "funcionamento-real/reconhecimento-geral/treinamento-da-ia.json",
+      "tamanho": 2099,
+      "sha": "c7107410c5ff11b17bd615c5f7cf28b151b882e5",
+      "dona": "klone",
+      "combinadas": [],
+      "tipo": "codigo",
+      "extensao": "json",
+      "conteudoLido": false
+    }
+  ],
+  "funcoes": [],
+  "criacoes": [
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "laboratorio/renderizador.html"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "prompt-master/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "cerebro/"
+    },
+    {
+      "repo": "alfa",
+      "dona": "alfa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "prompt-master/index.html"
+    },
+    {
+      "repo": "kai",
+      "dona": "kai",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "versoes/interna/logica/"
+    },
+    {
+      "repo": "kbd",
+      "dona": "kbd",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kor",
+      "dona": "kor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "index.html (dicionario de pronuncia)"
+    },
+    {
+      "repo": "konversa",
+      "dona": "konversa",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "keditor",
+      "dona": "keditor",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sok",
+      "dona": "sok",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "k-onvertor/"
+    },
+    {
+      "repo": "forja",
+      "dona": "forja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "omega",
+      "dona": "omega",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "sistemak",
+      "dona": "sistemak",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "versoes/interna/treinamento/"
+    },
+    {
+      "repo": "ktp",
+      "dona": "ktp",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kafortunado",
+      "dona": "kafortunado",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kalma",
+      "dona": "kalma",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kloja",
+      "dona": "kloja",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "komfome",
+      "dona": "komfome",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "klone",
+      "dona": "klone",
+      "caminho": "funcionamento-real/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "linguagem/"
+    },
+    {
+      "repo": "kod",
+      "dona": "kod",
+      "caminho": "funcionamento-real/"
+    }
+  ],
+  "resumo": {
+    "repositorios": 17,
+    "arquivos": 103,
+    "funcoes": 0,
+    "criacoes": 26,
+    "conteudosLidos": 0
+  },
+  "nota": "Indice inicial gerado do que ja e conhecido deste repositorio e das criacoes das 17 IAs. Ao abrir a pagina, o indexador le a arvore real dos 17 repositorios e atualiza este entendimento automaticamente."
+}

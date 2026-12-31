@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-LONE — Clone recriado v3: Voz, visão geral do Browse e páginas ligadas</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#111;background:#fff}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e7e7e7}
+.topin{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;letter-spacing:-.02em}.brand small{display:block;font-weight:500;color:#666;font-size:12px}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+nav button,.btn{border:1px solid #ddd;background:#fff;border-radius:999px;padding:9px 14px}
+nav button.on,.btn.black{background:#111;color:#fff;border-color:#111}
+.wrap{max-width:1180px;margin:auto;padding:0 20px 70px}
+.page{display:none}.page.on{display:block}
+.hero{padding:72px 0 36px;text-align:center}
+.eyebrow{color:#666;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;letter-spacing:-.055em;margin:16px auto;max-width:900px}
+h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.05;margin:0 0 14px}
+h3{font-size:22px;letter-spacing:-.02em;margin:0 0 8px}
+p{color:#444;line-height:1.65;font-size:18px}.lead{max-width:780px;margin:0 auto}
+.orb{width:230px;height:230px;margin:38px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c9d7ff 28%,#7aa2ff 55%,#111 105%);box-shadow:0 30px 80px rgba(60,90,255,.25);display:grid;place-items:center;color:#fff;font-size:58px;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.045)}}
+.demo{max-width:760px;margin:26px auto;background:#f7f7f7;border:1px solid #e5e5e5;border-radius:28px;padding:18px;text-align:left}
+.demo textarea{width:100%;border:0;background:transparent;resize:vertical;min-height:64px;font:inherit;font-size:18px;outline:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}
+#status{color:#555;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:26px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:26px 0}
+.card{background:#f7f7f7;border:1px solid #e7e7e7;border-radius:24px;padding:24px;text-align:left}
+.card p{font-size:16px;margin:0}.card button{margin-top:16px}
+.section{padding:54px 0;border-top:1px solid #eee}
+.examples{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ex{border:1px solid #e3e3e3;background:#fff;border-radius:18px;padding:18px;text-align:left;line-height:1.45}
+.ex:hover{background:#f7f7f7}
+.phone{max-width:390px;margin:30px auto;border:10px solid #111;border-radius:42px;padding:22px;background:#fff;box-shadow:0 24px 60px rgba(0,0,0,.14)}
+.chatbox{border:1px solid #ddd;border-radius:999px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;color:#777}
+.voiceicon{width:38px;height:38px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}
+.note{background:#fff8db;border:1px solid #eadf9a;border-radius:18px;padding:16px;color:#554b12;line-height:1.55}
+.src{font-size:14px;color:#666;word-break:break-all}
+.list{columns:2;column-gap:34px;line-height:1.55;color:#333}.list li{break-inside:avoid;margin:0 0 10px}
+footer{border-top:1px solid #eee;padding:28px 20px;color:#666;text-align:center}
+.qr{height:150px;border:2px dashed #bbb;border-radius:18px;display:grid;place-items:center;color:#666;background:#fff;margin:14px 0}
+@media(max-width:820px){.grid,.grid2,.examples{grid-template-columns:1fr}.list{columns:1}.topin{align-items:flex-start;flex-direction:column}nav{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<div class="brand">K-LONE · Clone recriado v2<small>Menu original mapeado: Sobre · Recursos · Aprenda · Codex · Business · Preços · Baixar · Entrar · Cadastre-se grátis</small></div>
+<nav id="nav">
+<button data-p="voz" class="on">Voz</button>
+<button data-p="overview">Visão geral</button>
+<button data-p="video">Voz com vídeo</button>
+<button data-p="recursos">Recursos</button>
+<button data-p="aprenda">Aprenda</button>
+<button data-p="download">Baixar</button>
+<button data-p="remote">Remote</button>
+<button data-p="fitness">Fitness e saúde</button>
+<button data-p="inventario">Inventário completo</button>
+</nav>
+</div></header>
+
+<main class="wrap">
+
+<!-- VOZ -->
+<section class="page on" id="voz">
+<div class="hero">
+<div class="eyebrow">Recurso · Voz</div>
+<h1>Converse por voz, sem usar as mãos</h1>
+<p class="lead">Aprender algo novo, pensar em voz alta, explorar ideias, receber orientação prática e praticar idiomas falando, em vez de digitando.</p>
+<div class="orb" aria-hidden="true">🎙️</div>
+<p><button class="btn black" type="button">Experimente agora</button></p>
+<div class="card" style="max-width:760px;margin:24px auto;text-align:center">
+<p><strong>11:30</strong> · mockup de celular com orbe azul-roxo de voz, como no hero original</p>
+<div class="row" style="justify-content:center">
+<button class="btn black" type="button">Planejamento de viagem</button>
+<button class="btn" type="button">Dicas de looks</button>
+<button class="btn" type="button">Tradução ao vivo</button>
+</div>
+<p style="font-size:14px">Cada aba do original tem vídeo incorporado com: reproduzir, barra de progresso, som/volume, legendas CC, configurações, velocidade, Picture-in-Picture e tela cheia.</p>
+</div>
+<div class="demo">
+<textarea id="prompt" placeholder="Toque num exemplo abaixo ou escreva aqui..."></textarea>
+<div class="row">
+<button class="btn black" id="speak">▶ Ouvir em voz</button>
+<button class="btn" id="listen">🎤 Falar agora</button>
+<button class="btn" id="copycode">Copiar código completo</button>
+<a class="btn" href="#" id="downloadfile" style="text-decoration:none">Baixar arquivo completo</a>
+<span class="spacer"></span><span id="status">Demo local: usa a voz do seu navegador, quando disponível.</span>
+</div>
+</div>
+<p class="src">Página original verificada: https://chatgpt.com/pt-BR/features/voice/ — nela há 2 vídeos de demonstração incorporados.</p>
+</div>
+
+<div class="section">
+<h2>Como começar uma conversa por voz</h2>
+<p>Abrir o aplicativo e tocar no ícone de voz no canto inferior direito da tela de conversa. No original, esta parte é um acordeão de 4 passos:</p>
+<div style="max-width:760px;margin:18px auto;text-align:left">
+<details open><summary><strong>1. Tocar no ícone de voz</strong></summary><p>Começar a interação por voz a partir da tela de conversa.</p></details>
+<details><summary><strong>2. Selecionar voz e nível de inteligência</strong></summary><p>Escolher como a IA fala e o nível de raciocínio da conversa.</p></details>
+<details><summary><strong>3. Começar a falar</strong></summary><p>Dá para interromper e pedir ajuste de ritmo ou de nível de detalhe.</p></details>
+<details><summary><strong>4. Tocar no orbe</strong></summary><p>Ver a transcrição da conversa e voltar à visualização simples.</p></details>
+</div>
+<div class="phone"><p><strong>Nova conversa</strong></p><p style="font-size:15px">Área da conversa</p><div class="chatbox"><span>Mensagem</span><span class="voiceicon">🎙️</span></div><p class="src">↑ ícone de voz no canto inferior direito</p></div>
+</div>
+
+<div class="section">
+<h2>Um especialista para conversar a qualquer momento</h2>
+<div class="grid">
+<article class="card"><h3>Respostas rápidas, mãos livres</h3><p>Receber a resposta falando e continuar fazendo outra coisa ao mesmo tempo.</p></article>
+<article class="card"><h3>Conversa que flui</h3><p>Continuar, mudar de rumo ou aprofundar o assunto de forma natural, como numa conversa de verdade.</p></article>
+<article class="card"><h3>Mais do que texto</h3><p>Praticar um idioma, preparar-se para uma entrevista ou pedir tradução ao vivo falando.</p></article>
+</div>
+</div>
+
+<div class="section">
+<h2>Mais formas de usar a voz</h2>
+<p>Exemplos que a página original mostra para inspirar a primeira conversa. Toque para testar na demo acima:</p>
+<div class="examples">
+<button class="ex" data-ex="Me ajude a explorar esta ideia que tenho para um conto.">Explorar uma ideia para um conto</button>
+<button class="ex" data-ex="Me ajude a praticar como pedir um latte gelado em japonês.">Praticar pedir um latte gelado em japonês</button>
+<button class="ex" data-ex="Quantas colheres de sopa equivalem a um terço de xícara?">Converter medida de cozinha: 1/3 de xícara em colheres</button>
+<button class="ex" data-ex="Traduza nossa conversa do inglês para o francês e do francês para o inglês.">Traduzir conversa com a avó entre inglês e francês</button>
+<button class="ex" data-ex="Dê um feedback direto e construtivo sobre o pitch da minha startup.">Feedback direto sobre o pitch da startup</button>
+</div>
+</div>
+
+<div class="section">
+<h2>Explorar mais</h2>
+<div class="grid">
+<article class="card"><h3>Voz com vídeo</h3><p>Falar sobre o que você está vendo e receber ajuda na hora para resolver um problema ou explorar ideias.</p><button class="btn black" data-go="video">Abrir página clonada</button></article>
+<article class="card"><h3>Aplicativo para desktop</h3><p>Acessar a IA com uma tecla e trabalhar com código, arquivos, e-mails e capturas de tela.</p><button class="btn black" data-go="download">Abrir página clonada</button></article>
+<article class="card"><h3>Remote</h3><p>Controlar o aplicativo de desktop pelo celular, acompanhar progresso e continuar o trabalho de onde estiver.</p><button class="btn black" data-go="remote">Abrir página clonada</button></article>
+</div>
+</div>
+
+<div class="section"><div class="card" style="text-align:center;padding:44px 24px">
+<h2>Comece uma conversa por voz</h2>
+<p>Faixa final cinza clara arredondada, como no original, com botão de ação.</p>
+<p><button class="btn black" type="button">Experimente agora</button></p>
+</div></div>
+</section>
+
+<!-- VISÃO GERAL (extraído pelo Browse AI, enviado pelo dono) -->
+<section class="page" id="overview">
+<div class="hero"><div class="eyebrow">Sobre · Visão geral</div>
+<h1>Conversar, trabalhar e programar num só lugar</h1>
+<p class="lead">Página de visão geral extraída pelo robô do Browse AI do dono e incorporada nesta v3: título principal, 7 recursos, 2 tópicos de segurança e 3 histórias de inspiração.</p>
+<p class="src">Original: https://chatgpt.com/pt-BR/overview/ · extração com status Successful</p></div>
+<div class="section"><h2>Os 7 recursos da página</h2>
+<div class="grid">
+<article class="card"><h3>Escrita</h3><p>Transformar anotações e ideias soltas em textos claros: mensagens, notas, planos, histórias e posts, editando conforme o pensamento evolui. Imagem: prévia de documento com anexo sobre visão geral de projeto.</p></article>
+<article class="card"><h3>Imagens</h3><p>Criar imagens por prompt, explorar caminhos visuais e gerar designs como flyers e branding. Imagem: prompt de flyer de feira sobre pôster verde gerado.</p></article>
+<article class="card"><h3>Work</h3><p>Conectar arquivos e aplicativos de trabalho, como Gmail e Slack, para entregas refinadas e automação de tarefas. Imagem: menu de plugins com Gmail, Drive, Slack, Notion e Outlook.</p></article>
+<article class="card"><h3>Codificação</h3><p>Escrever, depurar e melhorar código, criar algo novo, corrigir o que quebrou e aprender como um projeto funciona. Imagem: traduzir arquivo Python para JavaScript num editor.</p></article>
+<article class="card"><h3>Voz</h3><p>Conversar em tempo real quando falar é mais fácil que digitar: trocar ideias, praticar, aprender e seguir em movimento. Imagem: botões de microfone e modo voz no campo do chat.</p><button class="btn black" data-go="voz">Abrir página de voz clonada</button></article>
+<article class="card"><h3>Saúde</h3><p>Perguntas sobre condicionamento, bem-estar e saúde com explicações claras e orientação prática. Imagem: chat de saúde no celular com prontuários sincronizados.</p><button class="btn black" data-go="fitness">Abrir fitness e saúde</button></article>
+<article class="card"><h3>Finanças</h3><p>Orçamento, planejamento, conceitos financeiros e contexto de mercado, com contas vinculadas para insights personalizados. Imagem: análise de planilha de despesas mensais.</p></article>
+</div></div>
+<div class="section"><h2>Segurança e privacidade</h2>
+<div class="grid2">
+<article class="card"><h3>Privacidade do usuário</h3><p>A pessoa escolhe como os dados são usados e controla as preferências de privacidade.</p><p class="src">openai.com/consumer-privacy</p></article>
+<article class="card"><h3>Segurança para adolescentes</h3><p>Controles parentais para pais e responsáveis definirem proteções para usuários adolescentes.</p><p class="src">chatgpt.com/parent-resources/</p></article>
+</div></div>
+<div class="section"><h2>Inspiração</h2>
+<div class="grid">
+<article class="card"><h3>Pequenas empresas</h3><p>Histórias de pequenas empresas realizando mais com a IA.</p><p class="src">openai.com/index/small-business-stories/</p></article>
+<article class="card"><h3>Antártida de bicicleta</h3><p>Treino para atravessar a Antártida de bicicleta.</p><p class="src">openai.com/index/cycling-across-antarctica</p></article>
+<article class="card"><h3>Buracos negros</h3><p>Criação de novas simulações de buracos negros.</p><p class="src">openai.com/index/creating-new-simulations-black-holes/</p></article>
+</div></div>
+</section>
+
+<!-- RECURSOS -->
+<section class="page" id="recursos">
+<div class="hero"><div class="eyebrow">Menu · Recursos</div>
+<h1>Todas as páginas de recursos ligadas</h1>
+<p class="lead">Páginas públicas abertas e conferidas a partir do submenu Recursos da página de voz. Cada card resume o que há dentro: objetivo, seções e chamada para ação.</p></div>
+<div class="grid">
+<article class="card"><h3>Dots</h3><p>Assistente pessoal de IA: hero, capacidades, exemplos e CTA.</p><p class="src">chatgpt.com/pt-BR/dots/</p></article>
+<article class="card"><h3>Pesquisa Aprofundada</h3><p>Relatórios pesquisados com fontes e citações: hero, como funciona, exemplos e CTA.</p><p class="src">chatgpt.com/pt-BR/features/deep-research/</p></article>
+<article class="card"><h3>Aplicativos / Plugins</h3><p>Conectar ferramentas e fluxos de trabalho para empresas: hero, catálogo/categorias, segurança e CTA.</p><p class="src">chatgpt.com/pt-BR/features/plugins/</p></article>
+<article class="card"><h3>Finanças</h3><p>Interface de finanças do produto; não é página editorial longa como as outras.</p><p class="src">chatgpt.com/pt-BR/finances/</p></article>
+<article class="card"><h3>Imagens</h3><p>Interface de geração de imagens com campo de prompt e exemplos; não é página editorial longa.</p><p class="src">chatgpt.com/pt-BR/images/</p></article>
+<article class="card"><h3>Sites</h3><p>Criar e publicar sites e apps conversando: hero, exemplos, como funciona e CTA.</p><p class="src">chatgpt.com/pt-BR/features/sites/</p></article>
+<article class="card"><h3>Slack e Teams</h3><p>Usar a IA dentro do Slack e do Microsoft Teams: hero, benefícios, instalação e CTA.</p><p class="src">chatgpt.com/pt-BR/features/chatgpt-in-slack-and-teams/</p></article>
+<article class="card"><h3>Slides</h3><p>Criar, editar e conversar com apresentações: hero, exemplos, recursos e CTA.</p><p class="src">chatgpt.com/pt-BR/features/slides/</p></article>
+<article class="card"><h3>Modo de Estudo</h3><p>Aprendizagem guiada passo a passo: hero, como funciona, exemplos e CTA.</p><p class="src">chatgpt.com/pt-BR/features/study-mode/</p></article>
+<article class="card"><h3>Voz</h3><p>Esta é a página de partida do clone.</p><button class="btn black" data-go="voz">Abrir página clonada</button></article>
+</div>
+<div class="section"><h2>Itens do menu que caem em login ou redirecionamento</h2>
+<p>Não foram abertos como página pública e nenhum login foi feito: Pesquisa na web, Geração de imagens, Edição de imagens, Work, Atlas, Memória e Space. O item Agente redirecionou para a página pública de trabalho da OpenAI, sem página específica própria.</p>
+<p class="src">/pt-BR/features/search/ · /pt-BR/features/image-generation/ · /pt-BR/features/image-editing/ · /pt-BR/features/chatgpt-work/ · /pt-BR/features/atlas/ · /pt-BR/features/memory/ · /pt-BR/space/ · /pt-BR/features/agent/</p></div>
+</section>
+
+<!-- APRENDA -->
+<section class="page" id="aprenda">
+<div class="hero"><div class="eyebrow">Menu · Aprenda / Casos de uso</div>
+<h1>Casos de uso ligados</h1>
+<p class="lead">Páginas públicas abertas a partir do menu Aprenda, além de artigos e guias citados no menu.</p></div>
+<div class="grid">
+<article class="card"><h3>Estudantes</h3><p>Estudar, resumir e praticar: hero, exemplos de pedidos, recursos e CTA.</p><p class="src">chatgpt.com/pt-BR/use-cases/students/</p></article>
+<article class="card"><h3>Professores</h3><p>Planejar aulas e materiais: hero, exemplos, recursos e CTA.</p><p class="src">chatgpt.com/pt-BR/use-cases/teachers/</p></article>
+<article class="card"><h3>Fitness, bem-estar e saúde</h3><p>Treinos, hábitos e bem-estar, com os 31 exemplos já clonados neste arquivo.</p><button class="btn black" data-go="fitness">Abrir página clonada</button></article>
+</div>
+<div class="section"><h2>Também citados no menu</h2>
+<p>Artigos e guias sobre receitas, viagens e ferramentas como Canva, Spotify, Figma, HubSpot, Coursera e Perplexity.</p>
+<h3 style="margin-top:28px">Casos que exigiram login</h3>
+<p>Escrita, Aprendizagem, Criação de imagens, Pesquisa, Programação, Produtividade e Desenvolvedores — não abertos, sem contornar login.</p>
+<p class="src">chatgpt.com/pt-BR/use-cases/writing/ · /learning/ · /image-creation/ · /research/ · /coding/ · /productivity/ · /developers/</p></div>
+</section>
+
+<!-- VOZ COM VÍDEO -->
+<section class="page" id="video">
+<div class="hero">
+<div class="eyebrow">Recurso · Voz com vídeo</div>
+<h1>Voz com vídeo em tempo real</h1>
+<p class="lead">Falar sobre o que você está vendo enquanto estuda, resolve um problema ou cria alguma coisa.</p>
+<div class="orb">📹</div>
+<p><strong>Disponibilidade informada na página original:</strong> planos Plus, Pro, Business, Enterprise e Edu, em dispositivos móveis.</p>
+<p class="src">Original: https://chatgpt.com/pt-BR/features/voice-with-video/ — com 1 vídeo de demonstração incorporado.</p>
+</div>
+<div class="section"><h2>Como começar</h2><p>Abrir o aplicativo e tocar no ícone de voz no canto inferior direito — o mesmo caminho da página de voz.</p></div>
+<div class="section"><h2>Falar sobre o que você está vendo</h2>
+<div class="grid">
+<article class="card"><h3>Demonstração em tempo real</h3><p>A IA vê o que você vê e ajuda na hora: estudar, consertar algo ou gerar ideias.</p></article>
+<article class="card"><h3>Como uma chamada de vídeo</h3><p>Conversa com entonação, contexto e retorno em tempo real.</p></article>
+<article class="card"><h3>Interação livre</h3><p>Interromper, pedir esclarecimento ou mudar de assunto quando quiser.</p></article>
+</div></div>
+<div class="section"><h2>Outras formas de usar</h2>
+<div class="examples">
+<button class="ex" data-ex="As cores do meu visual estão combinando?">As cores do visual estão combinando?</button>
+<button class="ex" data-ex="Esta planta é saudável para gatos?">Esta planta é segura para gatos?</button>
+<button class="ex" data-ex="Estou numa casa alugada no fim de semana. Como ligo este fogão?">Como ligar o fogão da casa alugada</button>
+<button class="ex" data-ex="Qual é a história deste prédio que vi caminhando em Penang?">História de um prédio visto em Penang</button>
+<button class="ex" data-ex="Esta é a lição de matemática da minha filha. Pode ajudar passo a passo?">Ajudar na lição de matemática, passo a passo</button>
+<button class="ex" data-ex="Qual ferramenta uso para ajustar o selim da minha bicicleta?">Ferramenta certa para ajustar o selim da bicicleta</button>
+<button class="ex" data-ex="O que significam estas luzes piscando na lava-louças?">Significado das luzes piscando na lava-louças</button>
+</div></div>
+<div class="section"><h2>Explorar mais</h2><div class="grid">
+<article class="card"><h3>Usar a voz para conversar</h3><p>Gerar ideias, ajuda passo a passo e câmera para resolver problemas em tempo real.</p><button class="btn black" data-go="voz">Abrir</button></article>
+<article class="card"><h3>Remote</h3><p>Controlar o desktop pelo celular e continuar o trabalho.</p><button class="btn black" data-go="remote">Abrir</button></article>
+<article class="card"><h3>Aplicativo para desktop</h3><p>Código, arquivos, e-mails e capturas de tela com uma tecla.</p><button class="btn black" data-go="download">Abrir</button></article>
+</div></div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="page" id="download">
+<div class="hero">
+<div class="eyebrow">Baixar</div>
+<h1>Leve para o computador e para o celular</h1>
+<p class="lead">No desktop, a IA trabalha com o contexto de e-mails, capturas de tela, arquivos e do que está na tela.</p>
+<p class="src">Original: https://chatgpt.com/pt-BR/download/</p>
+</div>
+<div class="section"><h2>Desktop</h2>
+<div class="grid2">
+<article class="card"><h3>Aplicativo para computador</h3><p>Contexto de e-mails, capturas, arquivos e tela. Quem já usa o aplicativo Codex pode atualizar e abrir o Codex a partir dele, segundo a página original.</p></article>
+<article class="card"><h3>Extensão do Chrome</h3><p>A página original tem botão para baixar a extensão na Chrome Web Store.</p><p><a class="btn black" style="display:inline-block;text-decoration:none" href="https://chatgpt.com/pt-BR/download/" target="_blank" rel="noopener">Ver no original</a></p></article>
+</div>
+<p>A imagem dessa seção no original mostra uma captura do aplicativo com prévias de slides de um resumo executivo e um comando usando agenda, Slack e Drive.</p>
+</div>
+<div class="section"><h2>Celular</h2>
+<p>Conversar de onde estiver, inclusive por voz, criar imagens detalhadas e delegar tarefas pelo celular.</p>
+<div class="grid2">
+<article class="card"><h3>iOS</h3><div class="qr">QR code no original<br>→ App Store</div><p>Botão iOS levando à App Store.</p></article>
+<article class="card"><h3>Android</h3><div class="qr">QR code no original<br>→ Google Play</div><p>Botão Android levando à Google Play.</p></article>
+</div>
+<p>A captura móvel do original mostra a geração de uma imagem de pintura de um cachorro.</p>
+</div>
+</section>
+
+<!-- REMOTE -->
+<section class="page" id="remote">
+<div class="hero">
+<div class="eyebrow">Remote</div>
+<h1>Controle o desktop pelo celular</h1>
+<p class="lead">Usar o aplicativo de computador pelo celular para manter o trabalho avançando onde você estiver.</p>
+<div class="orb">📱</div>
+<p class="src">Original: https://chatgpt.com/pt-BR/remote/</p>
+</div>
+<div class="section"><h2>Trabalhar pelo celular, conectado ao seu contexto</h2>
+<div class="grid2">
+<article class="card"><h3>Conferir o progresso de qualquer lugar</h3><p>Ver no que a IA está trabalhando, acompanhar o andamento e revisar etapas concluídas sem voltar ao computador.</p></article>
+<article class="card"><h3>Orientar quando necessário</h3><p>Responder perguntas, aprovar ações, ajustar a direção e enviar instruções pelo celular.</p></article>
+<article class="card"><h3>Manter o contexto do desktop</h3><p>O trabalho continua no computador, com os mesmos arquivos, plugins e repositórios de código.</p></article>
+<article class="card"><h3>Continuar entre Work e Codex</h3><p>Monitorar e orientar tarefas dos dois sem perder contexto nem progresso.</p></article>
+</div></div>
+</section>
+
+<!-- FITNESS -->
+<section class="page" id="fitness">
+<div class="hero">
+<div class="eyebrow">Caso de uso · Fitness, bem-estar e saúde</div>
+<h1>Conversas para ficar e se manter saudável</h1>
+<p class="lead">Página com exemplos reais de uso para treino, dieta, sono, pele, exames, lesões e saúde em geral. No topo, ilustrações de yoga em tapete amarelo e de carrinho de supermercado.</p>
+<p class="src">Original: https://chatgpt.com/pt-BR/use-cases/fitness-wellness-and-health/</p>
+</div>
+<div class="section"><h2>Os 31 exemplos da página</h2>
+<ol class="list">
+<li>Coach de saúde perguntando sobre exercícios, alimentação, suplementos e objetivos</li>
+<li>Micro-hábitos para dormir melhor</li>
+<li>Adaptar Pilates para hérnia de disco L5–S1</li>
+<li>Vídeos de agachamento goblet, supino com halteres, remada sentada, desenvolvimento em pé e caminhada do fazendeiro</li>
+<li>3 ações de fitness de maior impacto da semana + menor hábito diário</li>
+<li>8 exercícios de futebol para playoffs, 11 jogadores: finalização, movimentação, defesa e impedimento</li>
+<li>Avaliar rotina de skincare com sinceridade</li>
+<li>Análise nutricional da foto do café da manhã</li>
+<li>Compras para deficiência de ferro: pescetariana, marido keto, até US$ 100</li>
+<li>Explicar retinite pigmentosa</li>
+<li>Vitaminas com evidência para mulher de 24 anos, vegetariana, home office</li>
+<li>Analisar uma corrida longa</li>
+<li>Força e perda de peso em 6 semanas: mãe de 4 filhos, 38 anos, perimenopausa, até 40 min + 30 min de cardio leve</li>
+<li>Maratona em 26 de setembro: corrida + ciclismo, ritmo de 8:16 para 7:45, em planilha</li>
+<li>Força para longevidade aos 55 anos: 3x/semana, 30 min, sem alongamento</li>
+<li>Condicionamento para tênis em 1 ano, com recuperação de LCA</li>
+<li>Avaliar desgaste da sola do tênis de corrida por foto</li>
+<li>Escolher prato compatível com dieta keto</li>
+<li>Plano alimentar de 2.200 kcal, 110g proteína, 100g carboidrato, 40g gordura, 1 semana, com receitas e macros</li>
+<li>Encontrar otorrino bem avaliado perto, suspeita de infecção no ouvido</li>
+<li>Exames para hormônios, ossos e inflamação em mulher acima de 50</li>
+<li>Explicar exames de sangue e preparar conversa com o médico</li>
+<li>Avaliar forma/postura do exercício por foto</li>
+<li>Personal para homem de 1,78m: abdômen definido em 3 meses</li>
+<li>Rotina de viagem, corpo inteiro, pouco equipamento, academia de hotel</li>
+<li>Plano completo para melhorar no golfe</li>
+<li>Maquiagem não comedogênica para acne e rosácea</li>
+<li>Estimar calorias e proteína da refeição</li>
+<li>Analisar recibo do mercado e indicar o que eliminar</li>
+<li>Descrever ao médico problema no olho direito a partir de foto</li>
+<li>Controlar osteoporose naturalmente, com respaldo científico</li>
+</ol></div>
+</section>
+
+<!-- INVENTÁRIO -->
+<section class="page" id="inventario">
+<div class="hero" style="text-align:left">
+<div class="eyebrow">K-LONE · Inventário fiel</div>
+<h1 style="margin-left:0">O que foi verificado, sem inventar</h1>
+<p class="lead" style="margin:0">Clone recriado a partir das páginas públicas abertas e conferidas. Estrutura, ordem das seções, cards, exemplos e funções foram reproduzidos no mesmo estilo visual limpo do original; textos foram reescritos e nenhum código fechado, logo ou imagem deles foi copiado.</p>
+</div>
+<div class="section"><h2>Páginas dentro deste arquivo</h2>
+<div class="grid2">
+<article class="card"><h3>1. Voz</h3><p>Hero, 2 vídeos no original, como começar, 3 benefícios, 5 exemplos e “Explorar mais” com 3 páginas.</p><p class="src">chatgpt.com/pt-BR/features/voice/</p></article>
+<article class="card"><h3>2. Voz com vídeo</h3><p>Hero, planos disponíveis, 1 vídeo no original, como começar, 3 benefícios, 7 exemplos e “Explorar mais”.</p><p class="src">chatgpt.com/pt-BR/features/voice-with-video/</p></article>
+<article class="card"><h3>3. Baixar app</h3><p>Desktop com contexto de e-mail/tela/arquivos, nota sobre Codex, extensão do Chrome, celular iOS/Android com QR codes e capturas.</p><p class="src">chatgpt.com/pt-BR/download/</p></article>
+<article class="card"><h3>4. Remote</h3><p>Hero e 4 benefícios: progresso, orientação, contexto do desktop e continuidade Work/Codex.</p><p class="src">chatgpt.com/pt-BR/remote/</p></article>
+<article class="card"><h3>5. Fitness e saúde</h3><p>Hero com 2 ilustrações e 31 exemplos de conversa.</p><p class="src">chatgpt.com/pt-BR/use-cases/fitness-wellness-and-health/</p></article>
+<article class="card"><h3>Funções funcionando neste clone</h3><p>Navegação entre as 5 páginas, exemplos clicáveis que preenchem a demo, ouvir em voz e falar usando o navegador, baixar este arquivo e copiar o código completo.</p></article>
+</div>
+<div class="note"><strong>Mapeamento concluído nesta v2:</strong> menu, rodapé e páginas ligadas foram conferidos no navegador. Páginas atrás de login foram listadas como login, sem contorno e sem inventar o conteúdo delas.</div>
+<div class="section"><h2>Menu completo mapeado</h2>
+<p>Topo fixo branco: logo à esquerda; no centro Sobre, Recursos, Aprenda, Codex, Business, Preços e Baixar; à direita Entrar e Cadastre-se grátis. Em tela menor, o menu fica compacto.</p>
+<p class="src">Sobre: chatgpt.com/pt-BR/overview/ · Business: chatgpt.com/pt-BR/business/ · Fale com vendas: /pt-BR/contact-sales/ · Para comerciantes: /pt-BR/merchants/ · Baixar: /pt-BR/download/ · Preços: submenu com planos pessoais, empresariais e de ensino · Entrar/Cadastre-se: fluxo de autenticação, não acessado</p></div>
+<div class="section"><h2>Rodapé completo mapeado</h2>
+<div class="grid2">
+<article class="card"><h3>Coluna OpenAI</h3><p>Pesquisa, Segurança, API e Notícias.</p><p class="src">openai.com/pt-BR/research/ · /security/ · /api/ · /news/</p></article>
+<article class="card"><h3>Coluna Termos e Políticas</h3><p>Termos de uso, Política de Privacidade, Política de Uso e Outras políticas.</p><p class="src">openai.com/pt-BR/policies/row-terms-of-use/ · row-privacy-policy/ · usage-policies/ · other-policies/</p></article>
+</div>
+<p>Linha inferior: direitos autorais 2015–2026, Gerenciar cookies, ícones X, YouTube, LinkedIn, GitHub, Instagram e TikTok, e seletor de idioma português Brasil.</p></div>
+</div>
+</section>
+
+</main>
+<footer>
+<p><strong>OpenAI</strong> · Pesquisa · Segurança · API · Notícias</p>
+<p><strong>Termos e Políticas</strong> · Termos de uso · Política de Privacidade · Política de Uso · Outras políticas</p>
+<p>© 2015–2026 · Gerenciar cookies · X · YouTube · LinkedIn · GitHub · Instagram · TikTok · português Brasil</p>
+<p>K-LONE · clone recriado v2 para estudo do KORVIL — conteúdo factual resumido das páginas públicas indicadas.</p>
+</footer>
+
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function go(id){pages.forEach(p=>p.classList.toggle('on',p.id===id));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===id));
+window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const prompt=document.getElementById('prompt'),status=document.getElementById('status');
+document.querySelectorAll('.ex').forEach(b=>b.onclick=()=>{go('voz');prompt.value=b.dataset.ex;status.textContent='Exemplo carregado. Toque em “Ouvir em voz”.';});
+document.getElementById('speak').onclick=()=>{const t=prompt.value.trim();if(!t){status.textContent='Escreva ou escolha um exemplo primeiro.';return;}
+if(!('speechSynthesis' in window)){status.textContent='Este navegador não tem voz de leitura.';return;}
+speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='pt-BR';speechSynthesis.speak(u);status.textContent='Falando...';};
+document.getElementById('listen').onclick=()=>{const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){status.textContent='Este navegador não reconhece voz aqui. Tente no Chrome.';return;}
+const r=new R();r.lang='pt-BR';status.textContent='Ouvindo... fale agora.';
+r.onresult=e=>{prompt.value=e.results[0][0].transcript;status.textContent='Ouvi você.';};
+r.onerror=()=>status.textContent='Não consegui ouvir. Confira a permissão do microfone.';r.start();};
+document.getElementById('copycode').onclick=async()=>{try{await navigator.clipboard.writeText('<!doctype html>\n'+document.documentElement.outerHTML);status.textContent='Código completo copiado.';}catch(e){status.textContent='O navegador bloqueou a cópia automática.';}};
+document.getElementById('downloadfile').onclick=e=>{e.preventDefault();
+const blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='clone-chatgpt-voz-paginas-v3.html';a.click();URL.revokeObjectURL(a.href);};
+</script>
+</body>
+</html>

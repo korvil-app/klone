@@ -1,0 +1,11 @@
+{
+ "ia": "klone",
+ "funcao": "ouvir",
+ "versao": "v2-frente1-2026-12-31",
+ "base_codigo_aberto": "whisper.cpp (MIT) / Whisper (OpenAI, MIT) via Transformers.js (Apache-2.0)",
+ "cdn_oficial": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3",
+ "offline_principal": "analise de audio local: volume, pico, silencio e segmentos de voz (VAD) — sem modelo, sem API",
+ "exige_download": "Transcricao: download da biblioteca (CDN) + pesos do modelo Whisper escolhido na 1a vez (internet; modelo pequeno quantizado = dezenas de MB, maiores = centenas de MB/GBs) + permissao de microfone. Depois cache. Sem download NAO transcreve — so analisa o audio. Reconhecimento nativo do navegador pode usar servico online do navegador: nao e garantia offline.",
+ "teste": "node teste-offline.mjs",
+ "api": "so agrega; nenhuma chave neste pacote"
+}
